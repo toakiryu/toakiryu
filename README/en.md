@@ -19,7 +19,7 @@ I value technical exploration and practical usefulness, and strive for freedom a
     English
   </a>
   ・
-  <a href="./ja.md">
+  <a href="https://github.com/toakiryu/toakiryu/blob/main/README/ja.md">
     日本語
   </a>
 </div>

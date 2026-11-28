@@ -13,7 +13,7 @@
     "@vitejs/devtools-oxc": "^0.8.2",
     "turbo": "^2.11.10"
   },
-  "packageManager": "pnpm@12.16.1",
+  "packageManager": "pnpm@12.23.0",
   "engines": {
     "node": ">=24"
   }

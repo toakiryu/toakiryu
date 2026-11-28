@@ -64,7 +64,10 @@ const posts = await getPublicPosts();
       })}
     </RailContent>
     <p class="mt-5 text-sm">
-      <a href={i18nl('/latest')} class="underline underline-offset-[0.15em]">
+      <a
+        href={i18nl('/latest')}
+        class="underline underline-offset-[0.15em] opacity-80 hover:opacity-100"
+      >
         View all latest updates
       </a>
     </p>
