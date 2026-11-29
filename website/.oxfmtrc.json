@@ -16,6 +16,7 @@
   },
   "ignorePatterns": [
     "pnpm-lock.yaml",
+    "CHANGELOG.md",
     "/dist/",
     "/.astro/",
     "/.wrangler/",
