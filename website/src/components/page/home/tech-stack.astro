@@ -3,6 +3,7 @@ import { Icon } from 'astro-icon/components';
 import { getCollection } from 'astro:content';
 
 import {
+  type RailSectionProps,
   RailBody,
   RailContent,
   RailDescription,
@@ -13,9 +14,13 @@ import {
 } from '@/components/ui/rail';
 
 const technologies = await getCollection('technologies');
+
+type Props = RailSectionProps;
+
+const { ...rest } = Astro.props;
 ---
 
-<RailSection className="mt-24">
+<RailSection {...rest}>
   <RailLabel>
     <span class="font-semibold">Tech Stack</span>
     <RailLabelSubtitle>

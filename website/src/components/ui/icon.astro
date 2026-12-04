@@ -1,0 +1,39 @@
+---
+import { Icon } from 'astro-icon/components';
+import type { ComponentProps } from 'astro/types';
+
+import type { CCPost, CCProject } from '@/types/cc';
+
+// 投稿カテゴリーに対応するアイコン
+const CategoryIcons = {
+  announcement: 'ph:megaphone',
+  release: 'ph:package',
+  other: 'ph:paper-plane-tilt',
+} as const satisfies Record<CCPost['category'], string>;
+
+// プロジェクトステータスに対応するアイコン
+const ProjectIcons = {
+  planned: 'ph:calendar-dots',
+  'in-development': 'ph:code',
+  active: 'ph:pulse',
+  maintenance: 'ph:wrench',
+  paused: 'ph:pause-circle',
+  completed: 'ph:check-circle',
+  archived: 'ph:archive',
+} as const satisfies Record<CCProject['status'], string>;
+
+// アイコンの対応表を統合
+const icons = {
+  ...CategoryIcons,
+  ...ProjectIcons,
+};
+
+// コンポーネントのプロパティ
+type Props = Omit<ComponentProps<typeof Icon>, 'name'> & {
+  name: keyof typeof icons;
+};
+
+const { name, ...props } = Astro.props;
+---
+
+<Icon name={icons[name]} {...props} />

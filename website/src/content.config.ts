@@ -1,42 +1,31 @@
 import { file, glob } from 'astro/loaders';
-import { z } from 'astro/zod';
-import { defineCollection, reference } from 'astro:content';
+import { defineCollection } from 'astro:content';
 
-const nameSchema = z.object({
-  hiragana: z.string(),
-  kanji: z.string().optional(),
-  romaji: z.string().optional(),
-});
+import {
+  ccAuthorSchema,
+  ccPostSchema,
+  ccProjectSchema,
+  ccTechnologySchema,
+} from './types/cc';
 
 const authors = defineCollection({
   loader: glob({ pattern: '**/*.json', base: './content/authors' }),
-  schema: z.object({
-    firstname: nameSchema,
-    lastname: nameSchema,
-    url: z.url(),
-  }),
+  schema: ccAuthorSchema,
 });
 
 const posts = defineCollection({
   loader: glob({ base: './content/posts', pattern: '**/*.{md,mdx}' }),
-  schema: z.object({
-    public: z.boolean(),
-    author: reference('authors'),
-    title: z.string(),
-    description: z.string(),
-    category: z.enum(['announcement', 'release', 'other']),
-    tags: z.array(z.string()).optional(),
-    created_at: z.coerce.date(),
-    updated_at: z.coerce.date().optional(),
-  }),
+  schema: ccPostSchema,
 });
 
 const technologies = defineCollection({
   loader: file('./content/technologies.json'),
-  schema: z.object({
-    id: z.string(),
-    icon: z.string(),
-  }),
+  schema: ccTechnologySchema,
 });
 
-export const collections = { authors, posts, technologies };
+const projects = defineCollection({
+  loader: glob({ base: './content/projects', pattern: '**/*.{md,mdx}' }),
+  schema: ccProjectSchema,
+});
+
+export const collections = { authors, posts, technologies, projects };
