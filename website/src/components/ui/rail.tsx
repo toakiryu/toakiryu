@@ -37,7 +37,7 @@ function RailLabel({
       {...rest}
     >
       <span className="hidden md:block w-7 my-2.5 border-y" />
-      <span className="md:t-orient-mixed md:writing-mode-vertical-rl">
+      <span className="md:t-orient-mixed md:writing-mode-vertical-lr">
         {children}
       </span>
     </span>
