@@ -10,7 +10,6 @@
     "format:check": "turbo run format:check"
   },
   "devDependencies": {
-    "@tailwindcss/typography": "^0.5.20",
     "taze": "^21.3.0",
     "turbo": "^2.11.13"
   },

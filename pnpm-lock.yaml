@@ -188,9 +188,6 @@ importers:
 
   .:
     devDependencies:
-      '@tailwindcss/typography':
-        specifier: ^0.5.20
-        version: 0.5.20(tailwindcss@4.3.5)
       taze:
         specifier: ^21.3.0
         version: 21.3.0
@@ -214,16 +211,16 @@ importers:
         version: 2.1.10(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@vitejs/devtools-oxc':
         specifier: ^0.9.1
-        version: 0.9.1(@devframes/agentic@1.3.2)(cac@7.1.0)(crossws@0.4.17(srvx@1.0.8))(devframe@1.3.2)(srvx@1.0.8)(vite@8.4.1)
+        version: 0.9.1(@devframes/agentic@1.3.2)(crossws@0.4.17(srvx@1.0.8))(srvx@1.0.8)(vite@8.4.1)
       '@vitejs/devtools-rolldown':
         specifier: ^0.9.1
-        version: 0.9.1(@devframes/agentic@1.3.2)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(devframe@1.3.2)(srvx@1.0.8)(vite@8.4.1)
+        version: 0.9.1(@devframes/agentic@1.3.2)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(srvx@1.0.8)(vite@8.4.1)
       '@vitejs/devtools-vite':
         specifier: ^0.9.1
-        version: 0.9.1(@devframes/agentic@1.3.2)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(devframe@1.3.2)(srvx@1.0.8)(vite@8.4.1)
+        version: 0.9.1(@devframes/agentic@1.3.2)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(srvx@1.0.8)(vite@8.4.1)
       '@vitejs/devtools-vitest':
         specifier: ^0.9.1
-        version: 0.9.1(@devframes/agentic@1.3.2)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(devframe@1.3.2)(srvx@1.0.8)(vite@8.4.1)
+        version: 0.9.1(@devframes/agentic@1.3.2)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(srvx@1.0.8)(vite@8.4.1)
       class-variance-authority:
         specifier: ^0.7.1
         version: 0.7.1
@@ -285,6 +282,9 @@ importers:
       '@inlang/paraglide-js':
         specifier: ^3.3.0
         version: 3.3.0(typescript@7.0.2)(vite@8.4.1)
+      '@tailwindcss/typography':
+        specifier: ^0.5.20
+        version: 0.5.20(tailwindcss@4.3.5)
       '@tailwindcss/vite':
         specifier: ^4.3.5
         version: 4.3.5(vite@8.4.1)
@@ -302,16 +302,16 @@ importers:
         version: 0.9.1(@vitejs/devtools-oxc@0.9.1)(@vitejs/devtools-rolldown@0.9.1)(@vitejs/devtools-vite@0.9.1)(@vitejs/devtools-vitest@0.9.1)(crossws@0.4.17(srvx@1.0.8))(srvx@1.0.8)(vite@8.4.1)
       '@vitejs/devtools-kit':
         specifier: ^0.9.1
-        version: 0.9.1(@devframes/agentic@1.3.2)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(devframe@1.3.2)(srvx@1.0.8)(vite@8.4.1)
+        version: 0.9.1(@devframes/agentic@1.3.2)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(srvx@1.0.8)(vite@8.4.1)
       '@x18n/cli':
-        specifier: ^0.1.14
-        version: 0.1.14(@devframes/agentic@1.3.2)(cac@7.1.0)(crossws@0.4.17(srvx@1.0.8))(devframe@1.3.2)(srvx@1.0.8)(typescript@7.0.2)
+        specifier: ^0.1.15
+        version: 0.1.15(@devframes/agentic@1.3.2)(crossws@0.4.17(srvx@1.0.8))(srvx@1.0.8)(typescript@7.0.2)
       '@x18n/core':
-        specifier: ^0.1.14
-        version: 0.1.14(typescript@7.0.2)
+        specifier: ^0.1.15
+        version: 0.1.15(typescript@7.0.2)
       '@x18n/devtools':
-        specifier: ^0.1.14
-        version: 0.1.14(@devframes/agentic@1.3.2)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(devframe@1.3.2)(srvx@1.0.8)(typescript@7.0.2)(vite@8.4.1)
+        specifier: ^0.1.15
+        version: 0.1.15(@devframes/agentic@1.3.2)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(srvx@1.0.8)(typescript@7.0.2)(vite@8.4.1)
       astro:
         specifier: ^7.4.14
         version: 7.4.14(@types/node@26.6.11)(@vitejs/devtools@0.9.1)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)
@@ -2541,27 +2541,27 @@ packages:
   '@vue/shared@3.5.45':
     resolution: {integrity: sha512-ue9fgHmVNPlP7iW3+cxoBX/Cnlw53dHlVSw0JKGY6z1lObg8pHoj928M2nzG4/yVsMZ3NaRZ2s2z61uC16NDwQ==}
 
-  '@x18n/builtins@0.1.14':
-    resolution: {integrity: sha512-ezxyuOAK+YsAL4PbVPyZTOpwsZp1Qoo2vIr8MJQivcQyC80GAaxbpQvmRExikhnThH/OyienjaGRceUsDBYQ6g==}
+  '@x18n/builtins@0.1.15':
+    resolution: {integrity: sha512-zYYwipEEPfp3eJwhvlrj1/u11EvkLYPD8qN+6z74mRZGoyHYE6LNEXJUGTeziRhbo87D/mDmkPcL0YQtY33OTA==}
 
-  '@x18n/cli@0.1.14':
-    resolution: {integrity: sha512-b38DwR0ZUWujNNIsVE/tRQ4tud5wACIyui4dN578T85r8iH5VvfxNjBj7m8LYOwxNwVGOOheenskVItRvVQEQw==}
+  '@x18n/cli@0.1.15':
+    resolution: {integrity: sha512-l4nZcK5aIxHmQT7GpBdzkogZshSe4tu7EUkEndv4CXk7jhR9qtHyaWrNm8/0EH3rb5dfYFDa+4Ceo3hNGnMN4A==}
     engines: {node: '>=22'}
     hasBin: true
 
-  '@x18n/core@0.1.14':
-    resolution: {integrity: sha512-gQWKzyX2B9Ppl3AG6Fcls+bshqUJMhfbgtzbFeKlDKNE6IS/w7VSHkm/NLEnLEfxTenwFFQAAPL5NO7i/Ke0Fw==}
+  '@x18n/core@0.1.15':
+    resolution: {integrity: sha512-5Fk7faOaiMOodTUMx8nK+ezgxbIny97fQjK4MATWvczW1WiUu1BO+ngSwGbA/tXwGtMQT32v0fCSl/C0Czs87g==}
 
-  '@x18n/devtools@0.1.14':
-    resolution: {integrity: sha512-HD6dNl45P7mk9RJyrLE105CWZ9HZiXMihHfdf0gRvVD/3jJU22PDf1iei7nOk/tu5R28T5a3LzuV081UPi0Jpw==}
+  '@x18n/devtools@0.1.15':
+    resolution: {integrity: sha512-bO8xPxBd9HYYTfZvBp/bW70kKaeZW6AYvKKy4szX8HWivdoGW989fYSyDWE6RBAO2ROTiF28Z4pFxL0uzCk1TA==}
     engines: {node: '>=22'}
 
-  '@x18n/node@0.1.14':
-    resolution: {integrity: sha512-Q5W9mjap2fL3CeDmbPrgH11KuKLju3LplAtHvmH6iPttNKgy1JkwOyuKjAr2dpgErRYJOEHhpY4ySZ3j0JNyag==}
+  '@x18n/node@0.1.15':
+    resolution: {integrity: sha512-DnyZMcSiq1/HV3Rs3N/WctFRBNif/7fEigkbLQyX0T+vqGO1lo+/gQSfTPV6nDB66ZwNbT3+AMF2EG8A3p4eMw==}
     engines: {node: '>=22'}
 
-  '@x18n/ui@0.1.14':
-    resolution: {integrity: sha512-5JH91Lli5V66oYk26ebaaEUN6vdhAibWSAX30wxFZLdy952jvKkwzOwQMJlO9b7ftHU/lZneYNH/8+0fH2ZCaQ==}
+  '@x18n/ui@0.1.15':
+    resolution: {integrity: sha512-ysBrjRsi79yRI2NEn8R7wV65iqIRlGbxgZiJl0ZDhxquJC6Teq3KgBzyrwqvC/JBYRwiBTAEFKbP5Qcn+OX/jA==}
     engines: {node: '>=22'}
 
   abort-controller@3.0.0:
@@ -2936,18 +2936,6 @@ packages:
   devalue@6.0.4:
     resolution: {integrity: sha512-8L3d5HaKt6/wnWKRtwmJu7qrLM6YiGb6mxktIFfgjQzQzIAR5vAZdHioZv/252Pp4SN/xu47oxe7RlwoZzWTTA==}
     engines: {node: '>=18'}
-
-  devframe@1.3.2:
-    resolution: {integrity: sha512-dvPSTSrGecjJ/EfyGKWYXDaSP+PvDM1hhlftKBsVSwUUyACKEYGO6PfrdKiuiFKz/GSvtTSPp9SfLHMbqXTTgw==}
-    hasBin: true
-    peerDependencies:
-      '@devframes/agentic': 1.3.2
-      cac: ^7.0.0
-    peerDependenciesMeta:
-      '@devframes/agentic':
-        optional: true
-      cac:
-        optional: true
 
   devframe@1.4.0:
     resolution: {integrity: sha512-NwXHetQRcBTbAVBSF8duDPFmaB4h673VBLr6oJ6BOGcAxfUc9XLB2FqsRzWkTeRbTIRqPp/dT//PhhqokETz/Q==}
@@ -3720,9 +3708,6 @@ packages:
   normalize-path@3.0.0:
     resolution: {integrity: sha512-6eZs5Ls3WtCisHWp9S2GUy8dqkpGi4BVSz3GaqiE6ezub0512ESztXUwUB6C6IKbQkY2Pnb/mD4WYojCRwcwLA==}
     engines: {node: '>=0.10.0'}
-
-  nostics@1.3.0:
-    resolution: {integrity: sha512-wzRsrJwNlFbqIRQt8aCeL2WE8USip/uuvGSOZV1D02CxX8ABTMbw8IywKjH7yWHETMXbWJI4OBpihg9rmz2Vyg==}
 
   nostics@1.4.0:
     resolution: {integrity: sha512-WjXHOuNuzY3MPKOoCT2zL1Sa3cS2mOUe4o8F94JvBOH2cGfyNItbQmCb2pNHIxoodd5O+vtmmHq7PoSZVGgCHA==}
@@ -5181,121 +5166,92 @@ snapshots:
     dependencies:
       '@iconify/types': 2.0.0
 
-  '@devframes/agentic@1.3.2(cac@7.1.0)(crossws@0.4.17(srvx@1.0.8))(devframe@1.3.2)':
+  '@devframes/agentic@1.3.2(crossws@0.4.17(srvx@1.0.8))(devframe@1.4.0)':
     dependencies:
       '@modelcontextprotocol/client': 2.4.0
       '@modelcontextprotocol/server': 2.4.0
-      devframe: 1.3.2(@devframes/agentic@1.3.2)(cac@7.1.0)(srvx@1.0.8)
+      devframe: 1.4.0(@devframes/agentic@1.3.2)(cac@7.1.1)(srvx@1.0.8)
       h3: 2.0.8(crossws@0.4.17(srvx@1.0.8))
       pathe: 2.0.3
     transitivePeerDependencies:
-      - cac
       - crossws
       - ocache
 
-  '@devframes/agentic@1.3.2(cac@7.1.0)(crossws@0.4.17(srvx@1.0.8))(devframe@1.4.0)':
+  '@devframes/hub-ui@1.4.0(@devframes/hub@1.4.0(@devframes/agentic@1.3.2)(crossws@0.4.17(srvx@1.0.8))(devframe@1.4.0))(@devframes/json-render@1.4.0(@devframes/hub@1.4.0(@devframes/agentic@1.3.2)(crossws@0.4.17(srvx@1.0.8))(devframe@1.4.0))(devframe@1.4.0))(devframe@1.4.0)':
     dependencies:
-      '@modelcontextprotocol/client': 2.4.0
-      '@modelcontextprotocol/server': 2.4.0
-      devframe: 1.4.0(@devframes/agentic@1.3.2)(cac@7.1.0)(devframe@1.3.2)(srvx@1.0.8)
-      h3: 2.0.8(crossws@0.4.17(srvx@1.0.8))
-      pathe: 2.0.3
-    transitivePeerDependencies:
-      - cac
-      - crossws
-      - ocache
-
-  '@devframes/hub-ui@1.4.0(@devframes/hub@1.4.0(@devframes/agentic@1.3.2)(cac@7.1.0)(crossws@0.4.17(srvx@1.0.8))(devframe@1.4.0))(@devframes/json-render@1.4.0(@devframes/hub@1.4.0(@devframes/agentic@1.3.2)(cac@7.1.0)(crossws@0.4.17(srvx@1.0.8))(devframe@1.4.0))(cac@7.1.0)(devframe@1.4.0))(cac@7.1.0)(devframe@1.4.0)':
-    dependencies:
-      '@devframes/hub': 1.4.0(@devframes/agentic@1.3.2)(cac@7.1.0)(crossws@0.4.17(srvx@1.0.8))(devframe@1.4.0)
-      devframe: 1.4.0(@devframes/agentic@1.3.2)(cac@7.1.0)(devframe@1.3.2)(srvx@1.0.8)
+      '@devframes/hub': 1.4.0(@devframes/agentic@1.3.2)(crossws@0.4.17(srvx@1.0.8))(devframe@1.4.0)
+      devframe: 1.4.0(@devframes/agentic@1.3.2)(cac@7.1.1)(srvx@1.0.8)
     optionalDependencies:
-      '@devframes/json-render': 1.4.0(@devframes/hub@1.4.0(@devframes/agentic@1.3.2)(cac@7.1.0)(crossws@0.4.17(srvx@1.0.8))(devframe@1.4.0))(cac@7.1.0)(devframe@1.4.0)
-    transitivePeerDependencies:
-      - cac
+      '@devframes/json-render': 1.4.0(@devframes/hub@1.4.0(@devframes/agentic@1.3.2)(crossws@0.4.17(srvx@1.0.8))(devframe@1.4.0))(devframe@1.4.0)
 
-  '@devframes/hub@1.4.0(@devframes/agentic@1.3.2)(cac@7.1.0)(crossws@0.4.17(srvx@1.0.8))(devframe@1.4.0)':
+  '@devframes/hub@1.4.0(@devframes/agentic@1.3.2)(crossws@0.4.17(srvx@1.0.8))(devframe@1.4.0)':
     dependencies:
       destr: 2.0.5
-      devframe: 1.4.0(@devframes/agentic@1.3.2)(cac@7.1.0)(devframe@1.3.2)(srvx@1.0.8)
+      devframe: 1.4.0(@devframes/agentic@1.3.2)(cac@7.1.1)(srvx@1.0.8)
       h3: 2.0.8(crossws@0.4.17(srvx@1.0.8))
       pathe: 2.0.3
       tinyexec: 1.4.0
       zigpty: 0.2.1
     optionalDependencies:
-      '@devframes/agentic': 1.3.2(cac@7.1.0)(crossws@0.4.17(srvx@1.0.8))(devframe@1.3.2)
+      '@devframes/agentic': 1.3.2(crossws@0.4.17(srvx@1.0.8))(devframe@1.4.0)
     transitivePeerDependencies:
-      - cac
       - crossws
       - ocache
 
-  '@devframes/json-render-ui@1.4.0(@devframes/hub@1.4.0(@devframes/agentic@1.3.2)(cac@7.1.0)(crossws@0.4.17(srvx@1.0.8))(devframe@1.4.0))(cac@7.1.0)(devframe@1.4.0)':
+  '@devframes/json-render-ui@1.4.0(@devframes/hub@1.4.0(@devframes/agentic@1.3.2)(crossws@0.4.17(srvx@1.0.8))(devframe@1.4.0))(devframe@1.4.0)':
     optionalDependencies:
-      '@devframes/hub': 1.4.0(@devframes/agentic@1.3.2)(cac@7.1.0)(crossws@0.4.17(srvx@1.0.8))(devframe@1.4.0)
-      devframe: 1.4.0(@devframes/agentic@1.3.2)(cac@7.1.0)(devframe@1.3.2)(srvx@1.0.8)
-    transitivePeerDependencies:
-      - cac
+      '@devframes/hub': 1.4.0(@devframes/agentic@1.3.2)(crossws@0.4.17(srvx@1.0.8))(devframe@1.4.0)
+      devframe: 1.4.0(@devframes/agentic@1.3.2)(cac@7.1.1)(srvx@1.0.8)
 
-  '@devframes/json-render@1.4.0(@devframes/hub@1.4.0(@devframes/agentic@1.3.2)(cac@7.1.0)(crossws@0.4.17(srvx@1.0.8))(devframe@1.4.0))(cac@7.1.0)(devframe@1.4.0)':
+  '@devframes/json-render@1.4.0(@devframes/hub@1.4.0(@devframes/agentic@1.3.2)(crossws@0.4.17(srvx@1.0.8))(devframe@1.4.0))(devframe@1.4.0)':
     dependencies:
       '@json-render/core': 0.23.2(zod@4.6.7)
-      devframe: 1.4.0(@devframes/agentic@1.3.2)(cac@7.1.0)(devframe@1.3.2)(srvx@1.0.8)
+      devframe: 1.4.0(@devframes/agentic@1.3.2)(cac@7.1.1)(srvx@1.0.8)
       zod: 4.6.7
     optionalDependencies:
-      '@devframes/hub': 1.4.0(@devframes/agentic@1.3.2)(cac@7.1.0)(crossws@0.4.17(srvx@1.0.8))(devframe@1.4.0)
-    transitivePeerDependencies:
-      - cac
+      '@devframes/hub': 1.4.0(@devframes/agentic@1.3.2)(crossws@0.4.17(srvx@1.0.8))(devframe@1.4.0)
 
-  '@devframes/plugin-inspect@1.4.0(cac@7.1.0)(devframe@1.4.0)(vite@8.4.1)':
+  '@devframes/plugin-inspect@1.4.0(devframe@1.4.0)(vite@8.4.1)':
     dependencies:
       cac: 7.1.1
-      devframe: 1.4.0(@devframes/agentic@1.3.2)(cac@7.1.0)(devframe@1.3.2)(srvx@1.0.8)
+      devframe: 1.4.0(@devframes/agentic@1.3.2)(cac@7.1.1)(srvx@1.0.8)
     optionalDependencies:
       vite: 8.4.1(@types/node@26.6.11)(@vitejs/devtools@0.9.1)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)
-    transitivePeerDependencies:
-      - cac
 
-  '@devframes/plugin-messages@1.4.0(@devframes/hub@1.4.0(@devframes/agentic@1.3.2)(cac@7.1.0)(crossws@0.4.17(srvx@1.0.8))(devframe@1.4.0))(cac@7.1.0)(devframe@1.4.0)(vite@8.4.1)':
+  '@devframes/plugin-messages@1.4.0(@devframes/hub@1.4.0(@devframes/agentic@1.3.2)(crossws@0.4.17(srvx@1.0.8))(devframe@1.4.0))(devframe@1.4.0)(vite@8.4.1)':
     dependencies:
-      '@devframes/hub': 1.4.0(@devframes/agentic@1.3.2)(cac@7.1.0)(crossws@0.4.17(srvx@1.0.8))(devframe@1.4.0)
-      '@devframes/service-open': 1.4.0(cac@7.1.0)(devframe@1.4.0)
+      '@devframes/hub': 1.4.0(@devframes/agentic@1.3.2)(crossws@0.4.17(srvx@1.0.8))(devframe@1.4.0)
+      '@devframes/service-open': 1.4.0(devframe@1.4.0)
       cac: 7.1.1
-      devframe: 1.4.0(@devframes/agentic@1.3.2)(cac@7.1.0)(devframe@1.3.2)(srvx@1.0.8)
+      devframe: 1.4.0(@devframes/agentic@1.3.2)(cac@7.1.1)(srvx@1.0.8)
     optionalDependencies:
       vite: 8.4.1(@types/node@26.6.11)(@vitejs/devtools@0.9.1)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)
-    transitivePeerDependencies:
-      - cac
 
-  '@devframes/plugin-terminals@1.4.0(@devframes/hub-ui@1.4.0(@devframes/hub@1.4.0(@devframes/agentic@1.3.2)(cac@7.1.0)(crossws@0.4.17(srvx@1.0.8))(devframe@1.4.0))(@devframes/json-render@1.4.0(@devframes/hub@1.4.0(@devframes/agentic@1.3.2)(cac@7.1.0)(crossws@0.4.17(srvx@1.0.8))(devframe@1.4.0))(cac@7.1.0)(devframe@1.4.0))(cac@7.1.0)(devframe@1.4.0))(@devframes/hub@1.4.0(@devframes/agentic@1.3.2)(cac@7.1.0)(crossws@0.4.17(srvx@1.0.8))(devframe@1.4.0))(cac@7.1.0)(devframe@1.4.0)(vite@8.4.1)':
+  '@devframes/plugin-terminals@1.4.0(@devframes/hub-ui@1.4.0(@devframes/hub@1.4.0(@devframes/agentic@1.3.2)(crossws@0.4.17(srvx@1.0.8))(devframe@1.4.0))(@devframes/json-render@1.4.0(@devframes/hub@1.4.0(@devframes/agentic@1.3.2)(crossws@0.4.17(srvx@1.0.8))(devframe@1.4.0))(devframe@1.4.0))(devframe@1.4.0))(@devframes/hub@1.4.0(@devframes/agentic@1.3.2)(crossws@0.4.17(srvx@1.0.8))(devframe@1.4.0))(devframe@1.4.0)(vite@8.4.1)':
     dependencies:
-      '@devframes/vite': 1.4.0(@devframes/hub-ui@1.4.0(@devframes/hub@1.4.0(@devframes/agentic@1.3.2)(cac@7.1.0)(crossws@0.4.17(srvx@1.0.8))(devframe@1.4.0))(@devframes/json-render@1.4.0(@devframes/hub@1.4.0(@devframes/agentic@1.3.2)(cac@7.1.0)(crossws@0.4.17(srvx@1.0.8))(devframe@1.4.0))(cac@7.1.0)(devframe@1.4.0))(cac@7.1.0)(devframe@1.4.0))(@devframes/hub@1.4.0(@devframes/agentic@1.3.2)(cac@7.1.0)(crossws@0.4.17(srvx@1.0.8))(devframe@1.4.0))(cac@7.1.0)(devframe@1.4.0)(vite@8.4.1)
+      '@devframes/vite': 1.4.0(@devframes/hub-ui@1.4.0(@devframes/hub@1.4.0(@devframes/agentic@1.3.2)(crossws@0.4.17(srvx@1.0.8))(devframe@1.4.0))(@devframes/json-render@1.4.0(@devframes/hub@1.4.0(@devframes/agentic@1.3.2)(crossws@0.4.17(srvx@1.0.8))(devframe@1.4.0))(devframe@1.4.0))(devframe@1.4.0))(@devframes/hub@1.4.0(@devframes/agentic@1.3.2)(crossws@0.4.17(srvx@1.0.8))(devframe@1.4.0))(devframe@1.4.0)(vite@8.4.1)
       cac: 7.1.1
-      devframe: 1.4.0(@devframes/agentic@1.3.2)(cac@7.1.0)(devframe@1.3.2)(srvx@1.0.8)
+      devframe: 1.4.0(@devframes/agentic@1.3.2)(cac@7.1.1)(srvx@1.0.8)
       zigpty: 0.2.1
     optionalDependencies:
       vite: 8.4.1(@types/node@26.6.11)(@vitejs/devtools@0.9.1)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)
     transitivePeerDependencies:
       - '@devframes/hub'
       - '@devframes/hub-ui'
-      - cac
 
-  '@devframes/service-open@1.4.0(cac@7.1.0)(devframe@1.4.0)':
+  '@devframes/service-open@1.4.0(devframe@1.4.0)':
     dependencies:
-      devframe: 1.4.0(@devframes/agentic@1.3.2)(cac@7.1.0)(devframe@1.3.2)(srvx@1.0.8)
+      devframe: 1.4.0(@devframes/agentic@1.3.2)(cac@7.1.1)(srvx@1.0.8)
       pathe: 2.0.3
-    transitivePeerDependencies:
-      - cac
 
-  '@devframes/vite@1.4.0(@devframes/hub-ui@1.4.0(@devframes/hub@1.4.0(@devframes/agentic@1.3.2)(cac@7.1.0)(crossws@0.4.17(srvx@1.0.8))(devframe@1.4.0))(@devframes/json-render@1.4.0(@devframes/hub@1.4.0(@devframes/agentic@1.3.2)(cac@7.1.0)(crossws@0.4.17(srvx@1.0.8))(devframe@1.4.0))(cac@7.1.0)(devframe@1.4.0))(cac@7.1.0)(devframe@1.4.0))(@devframes/hub@1.4.0(@devframes/agentic@1.3.2)(cac@7.1.0)(crossws@0.4.17(srvx@1.0.8))(devframe@1.4.0))(cac@7.1.0)(devframe@1.4.0)(vite@8.4.1)':
+  '@devframes/vite@1.4.0(@devframes/hub-ui@1.4.0(@devframes/hub@1.4.0(@devframes/agentic@1.3.2)(crossws@0.4.17(srvx@1.0.8))(devframe@1.4.0))(@devframes/json-render@1.4.0(@devframes/hub@1.4.0(@devframes/agentic@1.3.2)(crossws@0.4.17(srvx@1.0.8))(devframe@1.4.0))(devframe@1.4.0))(devframe@1.4.0))(@devframes/hub@1.4.0(@devframes/agentic@1.3.2)(crossws@0.4.17(srvx@1.0.8))(devframe@1.4.0))(devframe@1.4.0)(vite@8.4.1)':
     dependencies:
-      devframe: 1.4.0(@devframes/agentic@1.3.2)(cac@7.1.0)(devframe@1.3.2)(srvx@1.0.8)
+      devframe: 1.4.0(@devframes/agentic@1.3.2)(cac@7.1.1)(srvx@1.0.8)
       pathe: 2.0.3
     optionalDependencies:
-      '@devframes/hub': 1.4.0(@devframes/agentic@1.3.2)(cac@7.1.0)(crossws@0.4.17(srvx@1.0.8))(devframe@1.4.0)
-      '@devframes/hub-ui': 1.4.0(@devframes/hub@1.4.0(@devframes/agentic@1.3.2)(cac@7.1.0)(crossws@0.4.17(srvx@1.0.8))(devframe@1.4.0))(@devframes/json-render@1.4.0(@devframes/hub@1.4.0(@devframes/agentic@1.3.2)(cac@7.1.0)(crossws@0.4.17(srvx@1.0.8))(devframe@1.4.0))(cac@7.1.0)(devframe@1.4.0))(cac@7.1.0)(devframe@1.4.0)
+      '@devframes/hub': 1.4.0(@devframes/agentic@1.3.2)(crossws@0.4.17(srvx@1.0.8))(devframe@1.4.0)
+      '@devframes/hub-ui': 1.4.0(@devframes/hub@1.4.0(@devframes/agentic@1.3.2)(crossws@0.4.17(srvx@1.0.8))(devframe@1.4.0))(@devframes/json-render@1.4.0(@devframes/hub@1.4.0(@devframes/agentic@1.3.2)(crossws@0.4.17(srvx@1.0.8))(devframe@1.4.0))(devframe@1.4.0))(devframe@1.4.0)
       vite: 8.4.1(@types/node@26.6.11)(@vitejs/devtools@0.9.1)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)
-    transitivePeerDependencies:
-      - cac
 
   '@dotenvx/dotenvx@1.75.1':
     dependencies:
@@ -6349,26 +6305,10 @@ snapshots:
     dependencies:
       valibot: 1.5.0(typescript@7.0.2)
 
-  '@vitejs/devtools-kit@0.8.3(@devframes/agentic@1.3.2)(cac@7.1.0)(crossws@0.4.17(srvx@1.0.8))(devframe@1.3.2)(srvx@1.0.8)(vite@8.4.1)':
+  '@vitejs/devtools-kit@0.8.3(@devframes/agentic@1.3.2)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(srvx@1.0.8)(vite@8.4.1)':
     dependencies:
-      '@devframes/hub': 1.4.0(@devframes/agentic@1.3.2)(cac@7.1.0)(crossws@0.4.17(srvx@1.0.8))(devframe@1.4.0)
-      devframe: 1.4.0(@devframes/agentic@1.3.2)(cac@7.1.0)(devframe@1.3.2)(srvx@1.0.8)
-      local-pkg: 2.0.0
-      nostics: 1.3.0
-      package-manager-detector: 1.9.0
-      vite: 8.4.1(@types/node@26.6.11)(@vitejs/devtools@0.9.1)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)
-    transitivePeerDependencies:
-      - '@devframes/agentic'
-      - cac
-      - crossws
-      - devframe
-      - ocache
-      - srvx
-
-  '@vitejs/devtools-kit@0.9.1(@devframes/agentic@1.3.2)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(devframe@1.3.2)(srvx@1.0.8)(vite@8.4.1)':
-    dependencies:
-      '@devframes/hub': 1.4.0(@devframes/agentic@1.3.2)(cac@7.1.0)(crossws@0.4.17(srvx@1.0.8))(devframe@1.4.0)
-      devframe: 1.4.0(@devframes/agentic@1.3.2)(cac@7.1.1)(devframe@1.3.2)(srvx@1.0.8)
+      '@devframes/hub': 1.4.0(@devframes/agentic@1.3.2)(crossws@0.4.17(srvx@1.0.8))(devframe@1.4.0)
+      devframe: 1.4.0(@devframes/agentic@1.3.2)(cac@7.1.1)(srvx@1.0.8)
       local-pkg: 2.0.0
       nostics: 1.4.0
       package-manager-detector: 1.10.0
@@ -6377,16 +6317,30 @@ snapshots:
       - '@devframes/agentic'
       - cac
       - crossws
-      - devframe
       - ocache
       - srvx
 
-  '@vitejs/devtools-oxc@0.9.1(@devframes/agentic@1.3.2)(cac@7.1.0)(crossws@0.4.17(srvx@1.0.8))(devframe@1.3.2)(srvx@1.0.8)(vite@8.4.1)':
+  '@vitejs/devtools-kit@0.9.1(@devframes/agentic@1.3.2)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(srvx@1.0.8)(vite@8.4.1)':
+    dependencies:
+      '@devframes/hub': 1.4.0(@devframes/agentic@1.3.2)(crossws@0.4.17(srvx@1.0.8))(devframe@1.4.0)
+      devframe: 1.4.0(@devframes/agentic@1.3.2)(cac@7.1.1)(srvx@1.0.8)
+      local-pkg: 2.0.0
+      nostics: 1.4.0
+      package-manager-detector: 1.10.0
+      vite: 8.4.1(@types/node@26.6.11)(@vitejs/devtools@0.9.1)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)
+    transitivePeerDependencies:
+      - '@devframes/agentic'
+      - cac
+      - crossws
+      - ocache
+      - srvx
+
+  '@vitejs/devtools-oxc@0.9.1(@devframes/agentic@1.3.2)(crossws@0.4.17(srvx@1.0.8))(srvx@1.0.8)(vite@8.4.1)':
     dependencies:
       '@oxlint-config-inspector/core': 1.1.12
-      '@vitejs/devtools-kit': 0.9.1(@devframes/agentic@1.3.2)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(devframe@1.3.2)(srvx@1.0.8)(vite@8.4.1)
+      '@vitejs/devtools-kit': 0.9.1(@devframes/agentic@1.3.2)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(srvx@1.0.8)(vite@8.4.1)
       cac: 7.1.1
-      devframe: 1.4.0(@devframes/agentic@1.3.2)(cac@7.1.1)(devframe@1.3.2)(srvx@1.0.8)
+      devframe: 1.4.0(@devframes/agentic@1.3.2)(cac@7.1.1)(srvx@1.0.8)
       local-pkg: 2.0.0
       nostics: 1.4.0
       package-manager-detector: 1.10.0
@@ -6394,17 +6348,15 @@ snapshots:
       tinyexec: 1.4.0
     transitivePeerDependencies:
       - '@devframes/agentic'
-      - cac
       - crossws
-      - devframe
       - ocache
       - srvx
       - vite
 
-  '@vitejs/devtools-rolldown@0.9.1(@devframes/agentic@1.3.2)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(devframe@1.3.2)(srvx@1.0.8)(vite@8.4.1)':
+  '@vitejs/devtools-rolldown@0.9.1(@devframes/agentic@1.3.2)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(srvx@1.0.8)(vite@8.4.1)':
     dependencies:
       '@rolldown/debug': 1.4.0
-      '@vitejs/devtools-kit': 0.9.1(@devframes/agentic@1.3.2)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(devframe@1.3.2)(srvx@1.0.8)(vite@8.4.1)
+      '@vitejs/devtools-kit': 0.9.1(@devframes/agentic@1.3.2)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(srvx@1.0.8)(vite@8.4.1)
       diff: 9.0.0
       nostics: 1.4.0
       pathe: 2.0.3
@@ -6412,14 +6364,13 @@ snapshots:
       - '@devframes/agentic'
       - cac
       - crossws
-      - devframe
       - ocache
       - srvx
       - vite
 
-  '@vitejs/devtools-vite@0.9.1(@devframes/agentic@1.3.2)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(devframe@1.3.2)(srvx@1.0.8)(vite@8.4.1)':
+  '@vitejs/devtools-vite@0.9.1(@devframes/agentic@1.3.2)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(srvx@1.0.8)(vite@8.4.1)':
     dependencies:
-      '@vitejs/devtools-kit': 0.9.1(@devframes/agentic@1.3.2)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(devframe@1.3.2)(srvx@1.0.8)(vite@8.4.1)
+      '@vitejs/devtools-kit': 0.9.1(@devframes/agentic@1.3.2)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(srvx@1.0.8)(vite@8.4.1)
       envinfo: 7.21.0
       nostics: 1.4.0
       pathe: 2.0.3
@@ -6429,14 +6380,13 @@ snapshots:
       - '@devframes/agentic'
       - cac
       - crossws
-      - devframe
       - ocache
       - srvx
 
-  '@vitejs/devtools-vitest@0.9.1(@devframes/agentic@1.3.2)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(devframe@1.3.2)(srvx@1.0.8)(vite@8.4.1)':
+  '@vitejs/devtools-vitest@0.9.1(@devframes/agentic@1.3.2)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(srvx@1.0.8)(vite@8.4.1)':
     dependencies:
-      '@vitejs/devtools-kit': 0.9.1(@devframes/agentic@1.3.2)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(devframe@1.3.2)(srvx@1.0.8)(vite@8.4.1)
-      devframe: 1.4.0(@devframes/agentic@1.3.2)(cac@7.1.1)(devframe@1.3.2)(srvx@1.0.8)
+      '@vitejs/devtools-kit': 0.9.1(@devframes/agentic@1.3.2)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(srvx@1.0.8)(vite@8.4.1)
+      devframe: 1.4.0(@devframes/agentic@1.3.2)(cac@7.1.1)(srvx@1.0.8)
       local-pkg: 2.0.0
       nostics: 1.4.0
       package-manager-detector: 1.10.0
@@ -6445,24 +6395,23 @@ snapshots:
       - '@devframes/agentic'
       - cac
       - crossws
-      - devframe
       - ocache
       - srvx
       - vite
 
   '@vitejs/devtools@0.9.1(@vitejs/devtools-oxc@0.9.1)(@vitejs/devtools-rolldown@0.9.1)(@vitejs/devtools-vite@0.9.1)(@vitejs/devtools-vitest@0.9.1)(crossws@0.4.17(srvx@1.0.8))(srvx@1.0.8)(vite@8.4.1)':
     dependencies:
-      '@devframes/agentic': 1.3.2(cac@7.1.0)(crossws@0.4.17(srvx@1.0.8))(devframe@1.4.0)
-      '@devframes/hub': 1.4.0(@devframes/agentic@1.3.2)(cac@7.1.0)(crossws@0.4.17(srvx@1.0.8))(devframe@1.4.0)
-      '@devframes/hub-ui': 1.4.0(@devframes/hub@1.4.0(@devframes/agentic@1.3.2)(cac@7.1.0)(crossws@0.4.17(srvx@1.0.8))(devframe@1.4.0))(@devframes/json-render@1.4.0(@devframes/hub@1.4.0(@devframes/agentic@1.3.2)(cac@7.1.0)(crossws@0.4.17(srvx@1.0.8))(devframe@1.4.0))(cac@7.1.0)(devframe@1.4.0))(cac@7.1.0)(devframe@1.4.0)
-      '@devframes/json-render': 1.4.0(@devframes/hub@1.4.0(@devframes/agentic@1.3.2)(cac@7.1.0)(crossws@0.4.17(srvx@1.0.8))(devframe@1.4.0))(cac@7.1.0)(devframe@1.4.0)
-      '@devframes/json-render-ui': 1.4.0(@devframes/hub@1.4.0(@devframes/agentic@1.3.2)(cac@7.1.0)(crossws@0.4.17(srvx@1.0.8))(devframe@1.4.0))(cac@7.1.0)(devframe@1.4.0)
-      '@devframes/plugin-inspect': 1.4.0(cac@7.1.0)(devframe@1.4.0)(vite@8.4.1)
-      '@devframes/plugin-messages': 1.4.0(@devframes/hub@1.4.0(@devframes/agentic@1.3.2)(cac@7.1.0)(crossws@0.4.17(srvx@1.0.8))(devframe@1.4.0))(cac@7.1.0)(devframe@1.4.0)(vite@8.4.1)
-      '@devframes/plugin-terminals': 1.4.0(@devframes/hub-ui@1.4.0(@devframes/hub@1.4.0(@devframes/agentic@1.3.2)(cac@7.1.0)(crossws@0.4.17(srvx@1.0.8))(devframe@1.4.0))(@devframes/json-render@1.4.0(@devframes/hub@1.4.0(@devframes/agentic@1.3.2)(cac@7.1.0)(crossws@0.4.17(srvx@1.0.8))(devframe@1.4.0))(cac@7.1.0)(devframe@1.4.0))(cac@7.1.0)(devframe@1.4.0))(@devframes/hub@1.4.0(@devframes/agentic@1.3.2)(cac@7.1.0)(crossws@0.4.17(srvx@1.0.8))(devframe@1.4.0))(cac@7.1.0)(devframe@1.4.0)(vite@8.4.1)
-      '@vitejs/devtools-kit': 0.9.1(@devframes/agentic@1.3.2)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(devframe@1.3.2)(srvx@1.0.8)(vite@8.4.1)
+      '@devframes/agentic': 1.3.2(crossws@0.4.17(srvx@1.0.8))(devframe@1.4.0)
+      '@devframes/hub': 1.4.0(@devframes/agentic@1.3.2)(crossws@0.4.17(srvx@1.0.8))(devframe@1.4.0)
+      '@devframes/hub-ui': 1.4.0(@devframes/hub@1.4.0(@devframes/agentic@1.3.2)(crossws@0.4.17(srvx@1.0.8))(devframe@1.4.0))(@devframes/json-render@1.4.0(@devframes/hub@1.4.0(@devframes/agentic@1.3.2)(crossws@0.4.17(srvx@1.0.8))(devframe@1.4.0))(devframe@1.4.0))(devframe@1.4.0)
+      '@devframes/json-render': 1.4.0(@devframes/hub@1.4.0(@devframes/agentic@1.3.2)(crossws@0.4.17(srvx@1.0.8))(devframe@1.4.0))(devframe@1.4.0)
+      '@devframes/json-render-ui': 1.4.0(@devframes/hub@1.4.0(@devframes/agentic@1.3.2)(crossws@0.4.17(srvx@1.0.8))(devframe@1.4.0))(devframe@1.4.0)
+      '@devframes/plugin-inspect': 1.4.0(devframe@1.4.0)(vite@8.4.1)
+      '@devframes/plugin-messages': 1.4.0(@devframes/hub@1.4.0(@devframes/agentic@1.3.2)(crossws@0.4.17(srvx@1.0.8))(devframe@1.4.0))(devframe@1.4.0)(vite@8.4.1)
+      '@devframes/plugin-terminals': 1.4.0(@devframes/hub-ui@1.4.0(@devframes/hub@1.4.0(@devframes/agentic@1.3.2)(crossws@0.4.17(srvx@1.0.8))(devframe@1.4.0))(@devframes/json-render@1.4.0(@devframes/hub@1.4.0(@devframes/agentic@1.3.2)(crossws@0.4.17(srvx@1.0.8))(devframe@1.4.0))(devframe@1.4.0))(devframe@1.4.0))(@devframes/hub@1.4.0(@devframes/agentic@1.3.2)(crossws@0.4.17(srvx@1.0.8))(devframe@1.4.0))(devframe@1.4.0)(vite@8.4.1)
+      '@vitejs/devtools-kit': 0.9.1(@devframes/agentic@1.3.2)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(srvx@1.0.8)(vite@8.4.1)
       cac: 7.1.1
-      devframe: 1.4.0(@devframes/agentic@1.3.2)(cac@7.1.1)(devframe@1.3.2)(srvx@1.0.8)
+      devframe: 1.4.0(@devframes/agentic@1.3.2)(cac@7.1.1)(srvx@1.0.8)
       h3: 2.0.8(crossws@0.4.17(srvx@1.0.8))
       local-pkg: 2.0.0
       nostics: 1.4.0
@@ -6470,10 +6419,10 @@ snapshots:
       pathe: 2.0.3
       vite: 8.4.1(@types/node@26.6.11)(@vitejs/devtools@0.9.1)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)
     optionalDependencies:
-      '@vitejs/devtools-oxc': 0.9.1(@devframes/agentic@1.3.2)(cac@7.1.0)(crossws@0.4.17(srvx@1.0.8))(devframe@1.3.2)(srvx@1.0.8)(vite@8.4.1)
-      '@vitejs/devtools-rolldown': 0.9.1(@devframes/agentic@1.3.2)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(devframe@1.3.2)(srvx@1.0.8)(vite@8.4.1)
-      '@vitejs/devtools-vite': 0.9.1(@devframes/agentic@1.3.2)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(devframe@1.3.2)(srvx@1.0.8)(vite@8.4.1)
-      '@vitejs/devtools-vitest': 0.9.1(@devframes/agentic@1.3.2)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(devframe@1.3.2)(srvx@1.0.8)(vite@8.4.1)
+      '@vitejs/devtools-oxc': 0.9.1(@devframes/agentic@1.3.2)(crossws@0.4.17(srvx@1.0.8))(srvx@1.0.8)(vite@8.4.1)
+      '@vitejs/devtools-rolldown': 0.9.1(@devframes/agentic@1.3.2)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(srvx@1.0.8)(vite@8.4.1)
+      '@vitejs/devtools-vite': 0.9.1(@devframes/agentic@1.3.2)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(srvx@1.0.8)(vite@8.4.1)
+      '@vitejs/devtools-vitest': 0.9.1(@devframes/agentic@1.3.2)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(srvx@1.0.8)(vite@8.4.1)
     transitivePeerDependencies:
       - '@devframes/plugin-inspect--assets'
       - '@devframes/plugin-messages--assets'
@@ -6498,7 +6447,7 @@ snapshots:
       '@vue/shared': 3.5.45
       entities: 7.0.1
       estree-walker: 2.0.2
-      source-map-js: 1.2.2
+      source-map-js: 1.3.0
 
   '@vue/compiler-dom@3.5.45':
     dependencies:
@@ -6514,8 +6463,8 @@ snapshots:
       '@vue/shared': 3.5.45
       estree-walker: 2.0.2
       magic-string: 0.30.21
-      postcss: 8.5.32
-      source-map-js: 1.2.2
+      postcss: 8.5.34
+      source-map-js: 1.3.0
 
   '@vue/compiler-ssr@3.5.45':
     dependencies:
@@ -6524,10 +6473,10 @@ snapshots:
 
   '@vue/shared@3.5.45': {}
 
-  '@x18n/builtins@0.1.14(typescript@7.0.2)':
+  '@x18n/builtins@0.1.15(typescript@7.0.2)':
     dependencies:
       '@vue/compiler-sfc': 3.5.45
-      '@x18n/core': 0.1.14(typescript@7.0.2)
+      '@x18n/core': 0.1.15(typescript@7.0.2)
       json5: 2.2.3
       jsonc-parser: 3.3.1
       oxc-parser: 0.155.0
@@ -6537,54 +6486,51 @@ snapshots:
       - '@typescript-eslint/types'
       - typescript
 
-  '@x18n/cli@0.1.14(@devframes/agentic@1.3.2)(cac@7.1.0)(crossws@0.4.17(srvx@1.0.8))(devframe@1.3.2)(srvx@1.0.8)(typescript@7.0.2)':
+  '@x18n/cli@0.1.15(@devframes/agentic@1.3.2)(crossws@0.4.17(srvx@1.0.8))(srvx@1.0.8)(typescript@7.0.2)':
     dependencies:
-      '@x18n/builtins': 0.1.14(typescript@7.0.2)
-      '@x18n/core': 0.1.14(typescript@7.0.2)
-      '@x18n/node': 0.1.14(typescript@7.0.2)
-      '@x18n/ui': 0.1.14(cac@7.1.0)(crossws@0.4.17(srvx@1.0.8))(srvx@1.0.8)(typescript@7.0.2)
-      cac: 7.1.0
-      devframe: 1.3.2(@devframes/agentic@1.3.2)(cac@7.1.0)(srvx@1.0.8)
-      nostics: 1.3.0
+      '@x18n/builtins': 0.1.15(typescript@7.0.2)
+      '@x18n/core': 0.1.15(typescript@7.0.2)
+      '@x18n/node': 0.1.15(typescript@7.0.2)
+      '@x18n/ui': 0.1.15(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(srvx@1.0.8)(typescript@7.0.2)
+      cac: 7.1.1
+      devframe: 1.4.0(@devframes/agentic@1.3.2)(cac@7.1.1)(srvx@1.0.8)
+      nostics: 1.4.0
       yaml: 2.9.1
     transitivePeerDependencies:
       - '@devframes/agentic'
       - '@typescript-eslint/types'
-      - cac
       - crossws
-      - devframe
       - ocache
       - srvx
       - typescript
 
-  '@x18n/core@0.1.14(typescript@7.0.2)':
+  '@x18n/core@0.1.15(typescript@7.0.2)':
     dependencies:
-      nostics: 1.3.0
+      nostics: 1.4.0
       valibot: 1.5.0(typescript@7.0.2)
     transitivePeerDependencies:
       - typescript
 
-  '@x18n/devtools@0.1.14(@devframes/agentic@1.3.2)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(devframe@1.3.2)(srvx@1.0.8)(typescript@7.0.2)(vite@8.4.1)':
+  '@x18n/devtools@0.1.15(@devframes/agentic@1.3.2)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(srvx@1.0.8)(typescript@7.0.2)(vite@8.4.1)':
     dependencies:
-      '@vitejs/devtools-kit': 0.8.3(@devframes/agentic@1.3.2)(cac@7.1.0)(crossws@0.4.17(srvx@1.0.8))(devframe@1.3.2)(srvx@1.0.8)(vite@8.4.1)
-      '@x18n/node': 0.1.14(typescript@7.0.2)
-      '@x18n/ui': 0.1.14(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(srvx@1.0.8)(typescript@7.0.2)
-      devframe: 1.3.2(@devframes/agentic@1.3.2)(cac@7.1.0)(srvx@1.0.8)
+      '@vitejs/devtools-kit': 0.8.3(@devframes/agentic@1.3.2)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(srvx@1.0.8)(vite@8.4.1)
+      '@x18n/node': 0.1.15(typescript@7.0.2)
+      '@x18n/ui': 0.1.15(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(srvx@1.0.8)(typescript@7.0.2)
+      devframe: 1.4.0(@devframes/agentic@1.3.2)(cac@7.1.1)(srvx@1.0.8)
     transitivePeerDependencies:
       - '@devframes/agentic'
       - '@typescript-eslint/types'
       - cac
       - crossws
-      - devframe
       - ocache
       - srvx
       - typescript
       - vite
 
-  '@x18n/node@0.1.14(typescript@7.0.2)':
+  '@x18n/node@0.1.15(typescript@7.0.2)':
     dependencies:
-      '@x18n/builtins': 0.1.14(typescript@7.0.2)
-      '@x18n/core': 0.1.14(typescript@7.0.2)
+      '@x18n/builtins': 0.1.15(typescript@7.0.2)
+      '@x18n/core': 0.1.15(typescript@7.0.2)
       chokidar: 6.0.0
       ignore: 7.0.14
       jiti: 2.7.0
@@ -6595,29 +6541,13 @@ snapshots:
       - '@typescript-eslint/types'
       - typescript
 
-  '@x18n/ui@0.1.14(cac@7.1.0)(crossws@0.4.17(srvx@1.0.8))(srvx@1.0.8)(typescript@7.0.2)':
+  '@x18n/ui@0.1.15(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(srvx@1.0.8)(typescript@7.0.2)':
     dependencies:
-      '@devframes/agentic': 1.3.2(cac@7.1.0)(crossws@0.4.17(srvx@1.0.8))(devframe@1.3.2)
+      '@devframes/agentic': 1.3.2(crossws@0.4.17(srvx@1.0.8))(devframe@1.4.0)
       '@valibot/to-json-schema': 1.8.0(valibot@1.5.0(typescript@7.0.2))
-      '@x18n/builtins': 0.1.14(typescript@7.0.2)
-      '@x18n/core': 0.1.14(typescript@7.0.2)
-      devframe: 1.3.2(@devframes/agentic@1.3.2)(cac@7.1.0)(srvx@1.0.8)
-      valibot: 1.5.0(typescript@7.0.2)
-    transitivePeerDependencies:
-      - '@typescript-eslint/types'
-      - cac
-      - crossws
-      - ocache
-      - srvx
-      - typescript
-
-  '@x18n/ui@0.1.14(cac@7.1.1)(crossws@0.4.17(srvx@1.0.8))(srvx@1.0.8)(typescript@7.0.2)':
-    dependencies:
-      '@devframes/agentic': 1.3.2(cac@7.1.0)(crossws@0.4.17(srvx@1.0.8))(devframe@1.3.2)
-      '@valibot/to-json-schema': 1.8.0(valibot@1.5.0(typescript@7.0.2))
-      '@x18n/builtins': 0.1.14(typescript@7.0.2)
-      '@x18n/core': 0.1.14(typescript@7.0.2)
-      devframe: 1.3.2(@devframes/agentic@1.3.2)(cac@7.1.1)(srvx@1.0.8)
+      '@x18n/builtins': 0.1.15(typescript@7.0.2)
+      '@x18n/core': 0.1.15(typescript@7.0.2)
+      devframe: 1.4.0(@devframes/agentic@1.3.2)(cac@7.1.1)(srvx@1.0.8)
       valibot: 1.5.0(typescript@7.0.2)
     transitivePeerDependencies:
       - '@typescript-eslint/types'
@@ -7007,57 +6937,16 @@ snapshots:
 
   devalue@6.0.4: {}
 
-  devframe@1.3.2(@devframes/agentic@1.3.2)(cac@7.1.0)(srvx@1.0.8):
-    dependencies:
-      crossws: 0.4.17(srvx@1.0.8)
-      h3: 2.0.8(crossws@0.4.17(srvx@1.0.8))
-      nostics: 1.3.0
-      pathe: 2.0.3
-    optionalDependencies:
-      '@devframes/agentic': 1.3.2(cac@7.1.0)(crossws@0.4.17(srvx@1.0.8))(devframe@1.3.2)
-      cac: 7.1.0
-    transitivePeerDependencies:
-      - ocache
-      - srvx
-
-  devframe@1.3.2(@devframes/agentic@1.3.2)(cac@7.1.1)(srvx@1.0.8):
-    dependencies:
-      crossws: 0.4.17(srvx@1.0.8)
-      h3: 2.0.8(crossws@0.4.17(srvx@1.0.8))
-      nostics: 1.3.0
-      pathe: 2.0.3
-    optionalDependencies:
-      '@devframes/agentic': 1.3.2(cac@7.1.0)(crossws@0.4.17(srvx@1.0.8))(devframe@1.3.2)
-      cac: 7.1.1
-    transitivePeerDependencies:
-      - ocache
-      - srvx
-
-  devframe@1.4.0(@devframes/agentic@1.3.2)(cac@7.1.0)(devframe@1.3.2)(srvx@1.0.8):
+  devframe@1.4.0(@devframes/agentic@1.3.2)(cac@7.1.1)(srvx@1.0.8):
     dependencies:
       crossws: 0.4.17(srvx@1.0.8)
       h3: 2.0.8(crossws@0.4.17(srvx@1.0.8))
       nostics: 1.4.0
       pathe: 2.0.3
     optionalDependencies:
-      '@devframes/agentic': 1.3.2(cac@7.1.0)(crossws@0.4.17(srvx@1.0.8))(devframe@1.3.2)
-      cac: 7.1.0
-    transitivePeerDependencies:
-      - devframe
-      - ocache
-      - srvx
-
-  devframe@1.4.0(@devframes/agentic@1.3.2)(cac@7.1.1)(devframe@1.3.2)(srvx@1.0.8):
-    dependencies:
-      crossws: 0.4.17(srvx@1.0.8)
-      h3: 2.0.8(crossws@0.4.17(srvx@1.0.8))
-      nostics: 1.4.0
-      pathe: 2.0.3
-    optionalDependencies:
-      '@devframes/agentic': 1.3.2(cac@7.1.0)(crossws@0.4.17(srvx@1.0.8))(devframe@1.3.2)
+      '@devframes/agentic': 1.3.2(crossws@0.4.17(srvx@1.0.8))(devframe@1.4.0)
       cac: 7.1.1
     transitivePeerDependencies:
-      - devframe
       - ocache
       - srvx
 
@@ -7735,8 +7624,6 @@ snapshots:
   node-releases@2.0.63: {}
 
   normalize-path@3.0.0: {}
-
-  nostics@1.3.0: {}
 
   nostics@1.4.0: {}
 

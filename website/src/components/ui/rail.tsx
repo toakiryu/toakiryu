@@ -48,7 +48,7 @@ function RailLabel({
   return (
     <span
       className={cn(
-        'flex gap-2 md:block sticky top-0.5 self-start items-baseline mb-3 font-heading text-sm uppercase',
+        'flex gap-2 md:block sticky top-0.5 self-start items-baseline bg-neutral-50 mb-3 font-heading text-sm uppercase',
         'before:block before:content-[counter(rail,decimal-leading-zero)]',
         className,
       )}

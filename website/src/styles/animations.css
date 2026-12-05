@@ -2,7 +2,7 @@
   &::after {
     content: '';
     position: fixed;
-    z-index: 99;
+    z-index: 9999;
     top: 0;
     inset: 0;
     width: 100%;

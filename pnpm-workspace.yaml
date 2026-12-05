@@ -8,3 +8,11 @@ overrides:
 allowBuilds:
   esbuild: false
   workerd: false
+
+minimumReleaseAgeExclude:
+  - '@x18n/builtins@0.1.15'
+  - '@x18n/cli@0.1.15'
+  - '@x18n/core@0.1.15'
+  - '@x18n/devtools@0.1.15'
+  - '@x18n/node@0.1.15'
+  - '@x18n/ui@0.1.15'
