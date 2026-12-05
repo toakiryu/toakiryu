@@ -1,0 +1,121 @@
+name: PRからステージングへデプロイ
+
+on:
+  issue_comment:
+    types: [created]
+
+permissions:
+  contents: read
+
+jobs:
+  authorize:
+    if: github.event.issue.pull_request && github.event.comment.body == '/staging'
+    runs-on: ubuntu-latest
+    outputs:
+      sha: ${{ steps.authorize.outputs.sha }}
+      target: ${{ steps.authorize.outputs.target }}
+    steps:
+      - id: authorize
+        uses: actions/github-script@v9
+        with:
+          script: |
+            const { data: access } = await github.rest.repos.getCollaboratorPermissionLevel({
+              ...context.repo, username: context.actor,
+            });
+            if (!['admin', 'maintain'].includes(access.permission)) {
+              core.setFailed('実行には admin または maintain 権限が必要です。');
+              return;
+            }
+            const { data: pr } = await github.rest.pulls.get({
+              ...context.repo, pull_number: context.issue.number,
+            });
+            if (pr.state !== 'open' || pr.base.ref !== 'main') {
+              core.setFailed('main を対象とするオープンな PR のみ実行できます。');
+              return;
+            }
+            core.setOutput('sha', pr.head.sha);
+            core.setOutput('target', context.payload.comment.body.slice(1));
+
+  build:
+    needs: authorize
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ needs.authorize.outputs.sha }}
+          persist-credentials: false
+      - uses: jdx/mise-action@v5
+        with:
+          cache: false
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm lint && pnpm build
+        working-directory: website
+        env:
+          PUBLIC_BUILD_SHA: ${{ needs.authorize.outputs.sha }}
+      - name: Workerをバンドル
+        working-directory: website
+        run: pnpm exec wrangler deploy --dry-run --env="" --outdir ../preview-worker
+      - uses: actions/upload-artifact@v4
+        with:
+          name: preview-build
+          path: |
+            website/dist
+            preview-worker
+          if-no-files-found: error
+
+  deploy:
+    needs: [authorize, build]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: staging
+      url: https://staging.ktoa.me
+    concurrency:
+      group: ${{ needs.authorize.outputs.target == 'staging' && 'website-staging' || format('website-preview-{0}', github.event.issue.number) }}
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: jdx/mise-action@v5
+        with:
+          cache: false
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: preview-build
+          path: build-output
+      - name: 信頼済み設定でデプロイ
+        working-directory: website
+        shell: bash
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          TARGET: ${{ needs.authorize.outputs.target }}
+          PR_NUMBER: ${{ github.event.issue.number }}
+          SHA: ${{ needs.authorize.outputs.sha }}
+        run: |
+          cat > ../preview-deploy.toml <<'EOF'
+          name = "toakiryu-website"
+          main = "build-output/preview-worker/index.js"
+          compatibility_date = "2026-10-19"
+          no_bundle = true
+          workers_dev = false
+          [assets]
+          directory = "build-output/website/dist"
+          binding = "ASSETS"
+          run_worker_first = ["/"]
+          [previews]
+          [env.staging]
+          name = "toakiryu-website-staging"
+          [env.staging.route]
+          pattern = "staging.ktoa.me"
+          custom_domain = true
+          EOF
+          if [[ "$TARGET" == preview ]]; then
+            pnpm exec wrangler preview --config ../preview-deploy.toml --name "pr-$PR_NUMBER" --ignore-base-config
+          else
+            pnpm exec wrangler deploy --config ../preview-deploy.toml --env staging
+          fi
+          printf 'PR #%s のコミット `%s` を %s にデプロイしました。\n' "$PR_NUMBER" "$SHA" "$TARGET" >> "$GITHUB_STEP_SUMMARY"

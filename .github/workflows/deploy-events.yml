@@ -107,8 +107,36 @@ jobs:
           PUBLIC_BUILD_SHA: ${{ github.sha }}
       - name: デプロイ内容を検証
         run: pnpm exec wrangler deploy --dry-run --env=""
-      - name: Cloudflareの本番環境へデプロイ
+      - uses: actions/upload-artifact@v4
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && needs.release.outputs.release_created == 'true' && needs.release.outputs.skip_deployment == 'false'
+        with:
+          name: production-build
+          path: website/dist
+          if-no-files-found: error
+
+  production:
+    needs: [release, deploy]
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && needs.release.outputs.release_created == 'true' && needs.release.outputs.skip_deployment == 'false'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment:
+      name: production
+      url: https://ktoa.me
+    steps:
+      - uses: actions/checkout@v7
+      - name: miseでツールをセットアップ
+        uses: jdx/mise-action@v5
+        with:
+          working_directory: .
+          cache: true
+      - name: 依存関係をインストール
+        run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: production-build
+          path: website/dist
+      - name: Cloudflareの本番環境へデプロイ
+        working-directory: website
         run: pnpm exec wrangler deploy --env=""
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}

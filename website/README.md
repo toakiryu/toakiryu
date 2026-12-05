@@ -39,3 +39,15 @@ pnpm dev
 開発時はAstroとWorkerを`workerd`上で動かし、変更をその都度反映します。本番は`dist/`の静的ファイルを優先して配信し、Workerが言語リダイレクトと言語別404を処理します。
 
 デプロイ先は`wrangler.toml`で管理します。既定・`production`は`ktoa.me`、`staging`は`staging.ktoa.me`です。デプロイにはCloudflareの認証と対象ゾーンへの権限が必要です。
+
+### PRのプレビューとステージング
+
+`main`向けのPRを作成・更新すると、プレビューのワークフローが承認待ちになります。承認後、その時点のPRの先頭コミットをビルドし、PR専用のCloudflare Workers Previewへデプロイします。URLはActionsの実行ログで確認できます。不要な場合は、PR作成前に本文の「PRプレビューをスキップする」にチェックを入れてください。承認待ちの実行はActionsからキャンセルできます。PR更新時は新たな実行が作成され、再び承認が必要です。
+
+利用前にGitHubのSettings → Environmentsで`pr-preview`環境を作成し、Required reviewersに承認を担当する管理者・モデレーターのユーザーまたはチームを登録してください。必要なレビュアーが未設定の場合は実行を中止します。管理者による保護ルールのバイパスも無効にしてください。レビュアーはロール名ではなく個別に登録します。
+
+ステージングは、リポジトリの`admin`または`maintain`権限を持つ人がPRに`/staging`とコメントすると、共有の`https://staging.ktoa.me`へデプロイします。後の実行で上書きされます。
+
+デプロイジョブはGitHub Environmentsの`production`、`staging`、`pr-preview`にそれぞれ紐づきます。各環境に保護ルールを設定できます。`pr-preview`に必須レビュアーを設定した場合、ビルド前とデプロイ前の2回の承認が必要です。`CLOUDFLARE_API_TOKEN`と`CLOUDFLARE_ACCOUNT_ID`はリポジトリのSecrets、または各環境のSecretsに設定してください。
+
+ワークフローはデフォルトブランチに存在する必要があります。プレビューURLを有効にする設定は、次回の本番デプロイ時に反映されます。Cloudflare側で`workers.dev`のサブドメインが必要です。プレビューは既定で公開されます。閲覧を制限する場合はCloudflare Accessを設定してください。
