@@ -15,6 +15,8 @@ If there's _not_ an existing issue, please open one first to make it more likely
 
 ### Check off the following:
 
+- [ ] PRプレビューをスキップする
+
 - [ ] I have reviewed my changes in staging, available via the **View deployment** link in this PR's timeline (this link will be available after opening the PR).
 
   - For content changes, you will also see an automatically generated comment with links directly to pages you've modified. The comment won't appear if your PR only edits files in the `data` directory.

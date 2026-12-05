@@ -4,6 +4,7 @@ upload_source_maps = true
 # Set this to today's date
 compatibility_date = "2026-10-19"
 workers_dev = false
+preview_urls = true
 
 main = "worker/index.ts"
 

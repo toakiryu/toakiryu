@@ -5,6 +5,7 @@ import { mergeConfig } from 'astro/config';
 import config from './astro.config.mjs';
 
 export default mergeConfig(config, {
+  site: 'http://localhost:4321',
   adapter: cloudflare({
     configPath: './wrangler.dev.toml',
     imageService: 'passthrough',

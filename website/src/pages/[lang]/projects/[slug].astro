@@ -1,0 +1,124 @@
+---
+import { CalendarDotsIcon, UserIcon } from '@phosphor-icons/react';
+import type { GetStaticPaths } from 'astro';
+import { getEntry, render } from 'astro:content';
+
+import Listitem from '@/components/ui/listitem.astro';
+import { ShellBanner, ShellFooter, ShellTitle } from '@/components/ui/shell';
+import ShellLink from '@/components/ui/shell/link.astro';
+import { localeStaticPaths } from '@/i18n/routing';
+import Articles from '@/layouts/Articles.astro';
+import { i18nl } from '@/utils/link';
+import { getPublicProjects } from '@/utils/projects';
+import { MergeStaticPaths } from '@/utils/static-paths';
+
+export const getStaticPaths = (async () => {
+  const cc = await getPublicProjects();
+
+  const ccPaths = await Promise.all(
+    cc.map(async (c) => ({
+      params: { slug: c.id },
+      props: {
+        c: c,
+        author: await getEntry(c.data.author),
+      },
+    })),
+  );
+  return MergeStaticPaths(localeStaticPaths, ccPaths)();
+}) satisfies GetStaticPaths;
+
+const { c, author } = Astro.props;
+
+if (!c) {
+  return Astro.redirect('/404', 302);
+}
+
+const { Content } = await render(c);
+const {
+  title,
+  description,
+  created_at,
+  updated_at,
+  sourcecode: _sourcecode,
+} = c.data;
+
+const date = {
+  created: created_at.toDateString(),
+  updated: updated_at?.toLocaleDateString() ?? created_at.toDateString(),
+};
+
+const sourcecode_slug = `${_sourcecode?.org}/${_sourcecode?.repo}`;
+const sourcecode = _sourcecode
+  ? {
+      org: _sourcecode.org,
+      repo: _sourcecode.repo,
+      slug: sourcecode_slug,
+      link: `https://${_sourcecode.provider}.com/${sourcecode_slug}`,
+    }
+  : null;
+---
+
+<Articles title={title} description={description}>
+  <article>
+    <ShellBanner>Last updated: {date.updated}</ShellBanner>
+    <ShellTitle>{title}</ShellTitle>
+    <ShellFooter className="flex flex-col gap-5">
+      <div class="flex flex-wrap gap-5">
+        <span class="inline-flex items-center gap-1">
+          <CalendarDotsIcon />
+          <span class="sr-only">created at:</span>
+          {date.created}
+        </span>
+        {author && (
+          <span class="inline-flex items-center gap-1 capitalize">
+            <span class="sr-only">author:</span>
+            <UserIcon />
+            {author.data.firstname.kanji} {author.data.lastname.kanji}
+          </span>
+        )}
+      </div>
+      <div class="flex flex-wrap gap-5">
+        <ShellLink
+          label="Markdown"
+          icon="ph:markdown-logo"
+          link={i18nl('/projects', `${c.id}.md`)}
+        />
+        <ShellLink label="Source Code" icon="ph:code" link={sourcecode?.link} />
+        <ShellLink label="Website" icon="ph:link" link={c.data.website} />
+      </div>
+    </ShellFooter>
+    <div class="prose dark:prose-invert border-border mt-9 border-t pt-9">
+      <img src={`/static/uploads/projects/${c.id}/banner.png`} alt={title} />
+      <p class="font-furifont">{description}</p>
+      <div class="not-prose">
+        <Listitem title="Roles" data={c.data.roles} />
+        <Listitem title="Contributions" data={c.data.contributions} />
+        <Listitem title="Technologies" data={c.data.technologies} />
+      </div>
+      <img src={`/static/uploads/projects/${c.id}/fullpage.png`} alt={title} />
+      <Content />
+    </div>
+    <div class="border-border mt-12 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-3 border-t pt-5">
+      <ul class="text-faint flex flex-wrap gap-x-4 font-mono text-[11px]">
+        {c.data.tags?.map((tag) => (
+          <li>
+            <a
+              class="no-underline text-muted-foreground hover:text-primary"
+              href={i18nl('/projects/tag', tag)}
+            >
+              {tag}
+            </a>
+          </li>
+        ))}
+      </ul>
+      <p class="text-sm">
+        <a
+          href={i18nl('/projects')}
+          class="text-primary hover:underline font-heading"
+        >
+          All projects
+        </a>
+      </p>
+    </div>
+  </article>
+</Articles>

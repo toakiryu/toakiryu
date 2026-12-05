@@ -15,7 +15,7 @@ TypeScriptを中心としたWebアプリケーション、開発者向けツー�
 技術の探究と実用性を重視し、自由で持続可能なソフトウェア開発を目指しています。
 
 <div>
-  <a href="../README.md">
+  <a href="https://github.com/toakiryu/toakiryu/blob/main/README/en.md">
     English
   </a>
   ・

@@ -1,0 +1,108 @@
+name: PRプレビュー
+
+on:
+  pull_request_target:
+    branches: [main]
+    types: [opened, reopened, synchronize]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pr-preview-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    if: ${{ !contains(github.event.pull_request.body, '[x] PRプレビューをスキップする') && !contains(github.event.pull_request.body, '[X] PRプレビューをスキップする') }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: 承認設定を確認
+        uses: actions/github-script@v9
+        with:
+          script: |
+            const { data: environment } = await github.rest.repos.getEnvironment({
+              ...context.repo, environment_name: 'pr-preview',
+            });
+            const rule = environment.protection_rules?.find(rule =>
+              rule.type === 'required_reviewers' && rule.reviewers?.length > 0
+            );
+            if (!rule) {
+              core.setFailed('pr-preview 環境に必須レビュアーを設定してください。');
+            }
+
+  approval:
+    needs: check
+    runs-on: ubuntu-latest
+    environment: pr-preview
+    steps:
+      - run: echo "プレビューの実行が承認されました。"
+
+  build:
+    needs: approval
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          repository: ${{ github.event.pull_request.head.repo.full_name }}
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: jdx/mise-action@v5
+        with:
+          cache: false
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm lint && pnpm build
+        working-directory: website
+        env:
+          PUBLIC_BUILD_SHA: ${{ github.event.pull_request.head.sha }}
+      - name: Workerをバンドル
+        working-directory: website
+        run: pnpm exec wrangler deploy --dry-run --env="" --outdir ../preview-worker
+      - uses: actions/upload-artifact@v4
+        with:
+          name: preview-build
+          path: |
+            website/dist
+            preview-worker
+          if-no-files-found: error
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: pr-preview
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          persist-credentials: false
+      - uses: jdx/mise-action@v5
+        with:
+          cache: false
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: preview-build
+          path: build-output
+      - name: プレビューをデプロイ
+        working-directory: website
+        shell: bash
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          cat > ../preview-deploy.toml <<'EOF'
+          name = "toakiryu-website"
+          main = "build-output/preview-worker/index.js"
+          compatibility_date = "2026-10-19"
+          no_bundle = true
+          workers_dev = false
+          [assets]
+          directory = "build-output/website/dist"
+          binding = "ASSETS"
+          run_worker_first = ["/"]
+          [previews]
+          EOF
+          pnpm exec wrangler preview --config ../preview-deploy.toml --name "pr-$PR_NUMBER" --ignore-base-config

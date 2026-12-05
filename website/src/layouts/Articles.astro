@@ -1,0 +1,40 @@
+---
+import { SkipBackIcon } from '@phosphor-icons/react';
+
+import {
+  RailBody,
+  RailLabelContainer,
+  RailSection,
+} from '@/components/ui/rail';
+import Layout from '@/layouts/Layout.astro';
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const { title, description } = Astro.props;
+---
+
+<Layout seo={{ title, description }}>
+  <main class="flex-1 [--rail-width:8.5rem] [--rail-gap:3.5rem]">
+    <div class="container max-w-200 px-4 mx-auto">
+      <article class="pt-14 pb-16">
+        <RailSection id="article">
+          <RailLabelContainer className="pt-5">
+            <a
+              class="inline-flex items-center gap-1 p-2 bg-muted/80 backdrop-blur-sm border rounded-full text-muted-foreground hover:text-primary"
+              href="javascript:history.back();"
+            >
+              <SkipBackIcon size={20} />
+              <span class="sr-only">Back</span>
+            </a>
+          </RailLabelContainer>
+          <RailBody>
+            <slot />
+          </RailBody>
+        </RailSection>
+      </article>
+    </div>
+  </main>
+</Layout>

@@ -1,6 +1,7 @@
 ---
 import { Button } from '@/components/ui/button';
 import {
+  type ShellProps,
   Shell,
   ShellActions,
   ShellBanner,
@@ -8,9 +9,13 @@ import {
   ShellFooter,
   ShellTitle,
 } from '@/components/ui/shell';
+
+type Props = ShellProps;
+
+const { ...rest } = Astro.props;
 ---
 
-<Shell>
+<Shell {...rest}>
   <ShellBanner>Last updated: {new Date().toLocaleDateString()}</ShellBanner>
   <ShellTitle>Toa Kiryu, a web developer based in Japan</ShellTitle>
   <ShellDescription>

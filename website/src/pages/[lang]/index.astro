@@ -1,6 +1,7 @@
 ---
 import About from '@/components/page/home/about.astro';
 import Posts from '@/components/page/home/posts.astro';
+import Projects from '@/components/page/home/projects.astro';
 import TechStack from '@/components/page/home/tech-stack.astro';
 import { getLocaleStaticPaths } from '@/i18n/routing';
 
@@ -14,7 +15,8 @@ import Layout from '@/layouts/Layout.astro';
       <About />
       <div class="[counter-reset:rail] pt-16 border-t">
         <Posts />
-        <TechStack />
+        <TechStack className="mt-26" />
+        <Projects className="mt-26" />
       </div>
     </div>
   </main>
