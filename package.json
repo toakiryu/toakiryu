@@ -10,10 +10,11 @@
     "format:check": "turbo run format:check"
   },
   "devDependencies": {
-    "@vitejs/devtools-oxc": "^0.8.2",
-    "turbo": "^2.11.10"
+    "@tailwindcss/typography": "^0.5.20",
+    "taze": "^21.3.0",
+    "turbo": "^2.11.13"
   },
-  "packageManager": "pnpm@12.23.0",
+  "packageManager": "pnpm@12.26.0",
   "engines": {
     "node": ">=24"
   }

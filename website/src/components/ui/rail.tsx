@@ -22,6 +22,24 @@ function RailSection({ children, className, ...rest }: RailSectionProps) {
   );
 }
 
+function RailLabelContainer({
+  children,
+  className,
+  ...rest
+}: HTMLAttributes<HTMLSpanElement>) {
+  return (
+    <span
+      className={cn(
+        'flex gap-2 md:block sticky top-0.5 self-start items-baseline mb-3 font-heading text-sm uppercase',
+        className,
+      )}
+      {...rest}
+    >
+      {children}
+    </span>
+  );
+}
+
 function RailLabel({
   children,
   className,
@@ -118,6 +136,7 @@ function RailContent({
 
 export {
   RailSection,
+  RailLabelContainer,
   RailLabel,
   RailLabelSubtitle,
   RailBody,

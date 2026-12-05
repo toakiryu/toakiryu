@@ -1,0 +1,28 @@
+---
+import { Icon } from 'astro-icon/components';
+
+interface Props {
+  link?: string;
+  label?: string;
+  icon?: string;
+}
+
+const { link, label, icon } = Astro.props;
+
+if (!link) {
+  return null;
+}
+---
+
+<span class="inline-flex items-center gap-1 capitalize">
+  <span class="sr-only">{label}:</span>
+  <a
+    class="inline-flex items-center gap-1 hover:text-primary"
+    href={link}
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    <Icon name={icon} size={20} />
+    {label}
+  </a>
+</span>

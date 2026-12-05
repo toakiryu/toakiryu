@@ -1,11 +1,9 @@
 ---
 import site from '@/site.config';
+import type { SeoProps } from '@/types/seo';
 
-interface Props {
+interface Props extends SeoProps {
   locale: string;
-  title?: string;
-  description?: string;
-  noindex?: boolean;
 }
 
 const {

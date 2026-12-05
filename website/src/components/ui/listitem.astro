@@ -1,0 +1,17 @@
+---
+interface Props {
+  title: string;
+  data: string[];
+}
+
+const { title, data } = Astro.props;
+---
+
+<div class="mt-5">
+  <p class="font-semibold">{title}</p>
+  <ul class="flex flex-wrap gap-2 mt-2">
+    {data.map((e) => (
+      <li class="bg-muted text-muted-foreground px-2 py-1 text-sm">{e}</li>
+    ))}
+  </ul>
+</div>

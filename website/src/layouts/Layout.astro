@@ -3,8 +3,15 @@ import '@/styles/global.css';
 import Footer from '@/components/footer.astro';
 import SEO from '@/components/seo.astro';
 import { getLocale } from '@/paraglide/runtime.js';
+import type { SeoProps } from '@/types/seo';
 
 const lang = getLocale();
+
+type Props = {
+  seo?: SeoProps;
+};
+
+const { seo } = Astro.props;
 ---
 
 <!doctype html>
@@ -12,7 +19,7 @@ const lang = getLocale();
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width" />
-    <SEO locale={lang} />
+    <SEO locale={lang} {...seo} />
   </head>
   <body class="bg-noise bg-neutral-50 dark:bg-neutral-950">
     <slot />

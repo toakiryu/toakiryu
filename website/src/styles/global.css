@@ -7,6 +7,7 @@
 @import 'fonts.css';
 @import 'text.css';
 @import 'animations.css';
+@import 'typography.css';
 
 @custom-variant dark (&:is(.dark *));
 
