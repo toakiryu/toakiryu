@@ -1,5 +1,20 @@
 # Changelog
 
+## [0.2.0](https://github.com/toakiryu/toakiryu/compare/v0.1.0...v0.2.0) (2026-12-05)
+
+
+### 新機能
+
+* **website:** improve article and project pages ([d462b78](https://github.com/toakiryu/toakiryu/commit/d462b78b3318606ee9dcdfad5ad7f3cf91a20d6e))
+* **website:** アイコンとOGメタ情報を追加 ([818aac2](https://github.com/toakiryu/toakiryu/commit/818aac20e2991535fcbb1a09f6dd046a2d246e12))
+* **website:** プロジェクトページとOGメタ情報を追加 ([1b00768](https://github.com/toakiryu/toakiryu/commit/1b00768fff46fc02046a018ff9e2dedcb7edbdae))
+* プロジェクト一覧と詳細ページを追加 ([8f1a86b](https://github.com/toakiryu/toakiryu/commit/8f1a86bb574b99d6e2f4a38f3be7470687065c78))
+
+
+### 不具合修正
+
+* **website:** specify UTF-8 for Markdown assets ([594e289](https://github.com/toakiryu/toakiryu/commit/594e2893cda37812f684018a45682752cb025291))
+
 ## [0.1.0](https://github.com/toakiryu/toakiryu/compare/v0.0.1...v0.1.0) (2026-11-09)
 
 ### 新機能
