@@ -20,6 +20,12 @@ const { seo } = Astro.props;
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width" />
     <SEO locale={lang} {...seo} />
+    <script type="text/partytown" src="https://www.googletagmanager.com/gtm.js?id=GTM-T4W43344"></script>
+    <script type="text/partytown">
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+    </script>
   </head>
   <body class="bg-noise bg-neutral-50 dark:bg-neutral-950">
     <slot />
