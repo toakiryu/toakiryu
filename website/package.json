@@ -62,6 +62,8 @@
     "format": "oxfmt --write .",
     "?format:check": "整形状態を検査",
     "format:check": "oxfmt --check .",
+    "?test:performance": "代表ページをLighthouseで計測",
+    "test:performance": "pnpm build && lhci autorun --failOnUploadFailure && node scripts/summarize-performance.mjs",
     "?check": "コード・整形を検査",
     "check": "pnpm lint && pnpm format:check"
   },
@@ -96,6 +98,7 @@
     "@iconify-json/vscode-icons": "^1.2.104",
     "@inlang/cli": "^3.9.0",
     "@inlang/paraglide-js": "^3.3.0",
+    "@lhci/cli": "^0.16.1",
     "@tailwindcss/typography": "^0.5.20",
     "@tailwindcss/vite": "^4.3.5",
     "@types/node": "^26.6.11",
