@@ -1,0 +1,152 @@
+---
+interface Props {
+  src: string;
+  alt: string;
+  srcset?: string;
+  sizes?: string;
+  width?: number;
+  height?: number;
+  loading?: 'eager' | 'lazy';
+  preview?: string;
+  priority?: boolean;
+}
+
+const {
+  src,
+  alt,
+  srcset,
+  sizes,
+  width,
+  height,
+  loading = 'eager',
+  preview,
+  priority = false,
+} = Astro.props;
+---
+
+{preview ? (
+  <span class="progressive-image" data-progressive-image>
+    <img
+      class="preview"
+      src={preview}
+      {width}
+      {height}
+      {loading}
+      alt=""
+      aria-hidden="true"
+    />
+    <img
+      class="full"
+      data-deferred-image
+      src={priority ? src : undefined}
+      srcset={priority ? srcset : undefined}
+      data-src={priority ? undefined : src}
+      data-srcset={priority ? undefined : srcset}
+      fetchpriority={priority ? 'high' : undefined}
+      {sizes}
+      {width}
+      {height}
+      {loading}
+      decoding="async"
+      {alt}
+    />
+  </span>
+) : (
+  <img
+    data-deferred-image
+    src={priority ? src : undefined}
+    srcset={priority ? srcset : undefined}
+    data-src={priority ? undefined : src}
+    data-srcset={priority ? undefined : srcset}
+    fetchpriority={priority ? 'high' : undefined}
+    {sizes}
+    {width}
+    {height}
+    {loading}
+    decoding="async"
+    {alt}
+  />
+)}
+<noscript>
+  <style is:inline>
+    [data-deferred-image],
+    [data-progressive-image] {
+      display: none;
+    }
+  </style>
+  <img
+    {src}
+    {srcset}
+    {sizes}
+    {width}
+    {height}
+    {loading}
+    decoding="async"
+    {alt}
+  />
+</noscript>
+
+<script>
+  document
+    .querySelectorAll<HTMLImageElement>('[data-progressive-image] .full')
+    .forEach((image) => {
+      const reveal = () => image.classList.add('loaded');
+      image.addEventListener('load', reveal, { once: true });
+      if (image.complete && image.naturalWidth > 0) reveal();
+    });
+
+  const loadImages = () => {
+    requestAnimationFrame(() =>
+      requestAnimationFrame(() => {
+        document
+          .querySelectorAll<HTMLImageElement>('[data-deferred-image][data-src]')
+          .forEach((image) => {
+            const start = () => {
+              image.loading = 'eager';
+              if (image.dataset.srcset) image.srcset = image.dataset.srcset;
+              if (image.dataset.src) image.src = image.dataset.src;
+            };
+            if (image.loading === 'lazy' && 'IntersectionObserver' in window) {
+              const observer = new IntersectionObserver(
+                (entries) => {
+                  if (entries.some((entry) => entry.isIntersecting)) {
+                    observer.disconnect();
+                    start();
+                  }
+                },
+                { rootMargin: '300px' },
+              );
+              observer.observe(
+                image.closest('[data-progressive-image]') ?? image,
+              );
+            } else start();
+          });
+      }),
+    );
+  };
+
+  if (document.readyState === 'complete') loadImages();
+  else window.addEventListener('load', loadImages, { once: true });
+</script>
+
+<style>
+  .progressive-image {
+    display: block;
+    position: relative;
+    margin-block: 2em;
+  }
+  .progressive-image img {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 0;
+  }
+  .progressive-image .full {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+  }
+  .progressive-image .full.loaded {
+    opacity: 1;
+  }
+</style>

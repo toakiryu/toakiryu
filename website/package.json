@@ -64,6 +64,8 @@
     "format:check": "oxfmt --check .",
     "?test:performance": "代表ページをLighthouseで計測",
     "test:performance": "pnpm build && lhci autorun --failOnUploadFailure && node scripts/summarize-performance.mjs",
+    "?test:performance:select": "選択したページをLighthouseで再計測",
+    "test:performance:select": "pnpm build && node scripts/select-performance.mjs",
     "?check": "コード・整形を検査",
     "check": "pnpm lint && pnpm format:check"
   },
@@ -91,6 +93,7 @@
     "@astrojs/partytown": "^2.1.9",
     "@astrojs/react": "^7.1.9",
     "@astrojs/sitemap": "^3.7.7",
+    "@clack/prompts": "^1.9.0",
     "@iconify-json/devicon": "^1.2.88",
     "@iconify-json/logos": "^1.2.21",
     "@iconify-json/simple-icons": "^1.2.105",

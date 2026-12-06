@@ -3,6 +3,7 @@ import { CalendarDotsIcon, UserIcon } from '@phosphor-icons/react';
 import type { GetStaticPaths } from 'astro';
 import { getEntry, render } from 'astro:content';
 
+import DeferredImage from '@/components/ui/deferred-image.astro';
 import Listitem from '@/components/ui/listitem.astro';
 import { ShellBanner, ShellFooter, ShellTitle } from '@/components/ui/shell';
 import ShellLink from '@/components/ui/shell/link.astro';
@@ -56,6 +57,9 @@ const sourcecode = _sourcecode
       link: `https://${_sourcecode.provider}.com/${sourcecode_slug}`,
     }
   : null;
+
+const imagePath = `/static/uploads/projects/${c.id}`;
+const optimizedImages = c.id === 'scratch-status-monitor';
 ---
 
 <Articles title={title} description={description}>
@@ -88,14 +92,52 @@ const sourcecode = _sourcecode
       </div>
     </ShellFooter>
     <div class="prose dark:prose-invert border-border mt-9 border-t pt-9">
-      <img src={`/static/uploads/projects/${c.id}/banner.png`} alt={title} />
+      <DeferredImage
+        priority
+        src={`${imagePath}/${optimizedImages ? 'banner-768.webp' : 'banner.png'}`}
+        preview={
+          optimizedImages ? `${imagePath}/banner-preview.webp` : undefined
+        }
+        srcset={
+          optimizedImages
+            ? `${imagePath}/banner-768.webp 768w, ${imagePath}/banner-1440.webp 1440w`
+            : undefined
+        }
+        sizes={
+          optimizedImages
+            ? '(max-width: 700px) calc(100vw - 32px), 665px'
+            : undefined
+        }
+        width={optimizedImages ? 1734 : undefined}
+        height={optimizedImages ? 907 : undefined}
+        alt={title}
+      />
       <p class="font-furifont">{description}</p>
       <div class="not-prose">
         <Listitem title="Roles" data={c.data.roles} />
         <Listitem title="Contributions" data={c.data.contributions} />
         <Listitem title="Technologies" data={c.data.technologies} />
       </div>
-      <img src={`/static/uploads/projects/${c.id}/fullpage.png`} alt={title} />
+      <DeferredImage
+        src={`${imagePath}/${optimizedImages ? 'fullpage-768.webp' : 'fullpage.png'}`}
+        preview={
+          optimizedImages ? `${imagePath}/fullpage-preview.webp` : undefined
+        }
+        srcset={
+          optimizedImages
+            ? `${imagePath}/fullpage-768.webp 768w, ${imagePath}/fullpage-1430.webp 1430w`
+            : undefined
+        }
+        sizes={
+          optimizedImages
+            ? '(max-width: 700px) calc(100vw - 32px), 665px'
+            : undefined
+        }
+        width={optimizedImages ? 1430 : undefined}
+        height={optimizedImages ? 2794 : undefined}
+        loading="lazy"
+        alt={title}
+      />
       <Content />
     </div>
     <div class="border-border mt-12 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-3 border-t pt-5">

@@ -261,6 +261,9 @@ importers:
       '@astrojs/sitemap':
         specifier: ^3.7.7
         version: 3.7.7
+      '@clack/prompts':
+        specifier: ^1.9.0
+        version: 1.9.0
       '@iconify-json/devicon':
         specifier: ^1.2.88
         version: 1.2.88
