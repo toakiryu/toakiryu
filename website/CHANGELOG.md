@@ -1,5 +1,19 @@
 # Changelog
 
+## [0.3.0](https://github.com/toakiryu/toakiryu/compare/v0.2.0...v0.3.0) (2026-12-06)
+
+
+### 新機能
+
+* **website:** Google タグマネージャーを追加 ([db6f4b3](https://github.com/toakiryu/toakiryu/commit/db6f4b3ef067bfd7546333c3f0d96ad225cc472f))
+* **website:** タグマネージャーとパフォーマンス計測を追加 ([4d637be](https://github.com/toakiryu/toakiryu/commit/4d637be6f452c73fec1f343858f36115caba70ad))
+
+
+### パフォーマンス改善
+
+* **website:** Astro でプロジェクト画像を最適化 ([6249cd0](https://github.com/toakiryu/toakiryu/commit/6249cd006305a9f605915622f1ec72d2edb23f26))
+* **website:** 画像とフォントの配信を最適化 ([4e3ff2a](https://github.com/toakiryu/toakiryu/commit/4e3ff2abf6470a99f8091bdaea296e92b0def08d))
+
 ## [0.2.0](https://github.com/toakiryu/toakiryu/compare/v0.1.0...v0.2.0) (2026-12-05)
 
 
