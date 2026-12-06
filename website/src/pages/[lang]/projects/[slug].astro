@@ -1,15 +1,16 @@
 ---
 import { CalendarDotsIcon, UserIcon } from '@phosphor-icons/react';
 import type { GetStaticPaths } from 'astro';
+import { Image } from 'astro:assets';
 import { getEntry, render } from 'astro:content';
 
-import DeferredImage from '@/components/ui/deferred-image.astro';
 import Listitem from '@/components/ui/listitem.astro';
 import { ShellBanner, ShellFooter, ShellTitle } from '@/components/ui/shell';
 import ShellLink from '@/components/ui/shell/link.astro';
 import { localeStaticPaths } from '@/i18n/routing';
 import Articles from '@/layouts/Articles.astro';
 import { i18nl } from '@/utils/link';
+import { projectImage } from '@/utils/project-image';
 import { getPublicProjects } from '@/utils/projects';
 import { MergeStaticPaths } from '@/utils/static-paths';
 
@@ -59,7 +60,9 @@ const sourcecode = _sourcecode
   : null;
 
 const imagePath = `/static/uploads/projects/${c.id}`;
-const optimizedImages = c.id === 'scratch-status-monitor';
+const banner = projectImage(c.id, 'banner');
+const fullpage = projectImage(c.id, 'fullpage');
+const imageSizes = '(max-width: 700px) calc(100vw - 32px), 665px';
 ---
 
 <Articles title={title} description={description}>
@@ -92,52 +95,46 @@ const optimizedImages = c.id === 'scratch-status-monitor';
       </div>
     </ShellFooter>
     <div class="prose dark:prose-invert border-border mt-9 border-t pt-9">
-      <DeferredImage
-        priority
-        src={`${imagePath}/${optimizedImages ? 'banner-768.webp' : 'banner.png'}`}
-        preview={
-          optimizedImages ? `${imagePath}/banner-preview.webp` : undefined
-        }
-        srcset={
-          optimizedImages
-            ? `${imagePath}/banner-768.webp 768w, ${imagePath}/banner-1440.webp 1440w`
-            : undefined
-        }
-        sizes={
-          optimizedImages
-            ? '(max-width: 700px) calc(100vw - 32px), 665px'
-            : undefined
-        }
-        width={optimizedImages ? 1734 : undefined}
-        height={optimizedImages ? 907 : undefined}
-        alt={title}
-      />
+      {banner ? (
+        <Image
+          src={banner}
+          alt={title}
+          widths={[384, 768, 1440]}
+          sizes={imageSizes}
+          loading="eager"
+          fetchpriority="high"
+        />
+      ) : (
+        <img
+          src={`${imagePath}/banner.png`}
+          alt={title}
+          loading="eager"
+          fetchpriority="high"
+          decoding="async"
+        />
+      )}
       <p class="font-furifont">{description}</p>
       <div class="not-prose">
         <Listitem title="Roles" data={c.data.roles} />
         <Listitem title="Contributions" data={c.data.contributions} />
         <Listitem title="Technologies" data={c.data.technologies} />
       </div>
-      <DeferredImage
-        src={`${imagePath}/${optimizedImages ? 'fullpage-768.webp' : 'fullpage.png'}`}
-        preview={
-          optimizedImages ? `${imagePath}/fullpage-preview.webp` : undefined
-        }
-        srcset={
-          optimizedImages
-            ? `${imagePath}/fullpage-768.webp 768w, ${imagePath}/fullpage-1430.webp 1430w`
-            : undefined
-        }
-        sizes={
-          optimizedImages
-            ? '(max-width: 700px) calc(100vw - 32px), 665px'
-            : undefined
-        }
-        width={optimizedImages ? 1430 : undefined}
-        height={optimizedImages ? 2794 : undefined}
-        loading="lazy"
-        alt={title}
-      />
+      {fullpage ? (
+        <Image
+          src={fullpage}
+          alt={title}
+          widths={[384, 768, 1430]}
+          sizes={imageSizes}
+          loading="lazy"
+        />
+      ) : (
+        <img
+          src={`${imagePath}/fullpage.png`}
+          alt={title}
+          loading="lazy"
+          decoding="async"
+        />
+      )}
       <Content />
     </div>
     <div class="border-border mt-12 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-3 border-t pt-5">
