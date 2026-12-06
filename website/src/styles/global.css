@@ -5,6 +5,7 @@
 @import '@fontsource-variable/public-sans';
 
 @import 'fonts.css';
+@import 'furifont-subset.css';
 @import 'text.css';
 @import 'animations.css';
 @import 'typography.css';

@@ -1,6 +1,7 @@
 ---
 import { CalendarDotsIcon, UserIcon } from '@phosphor-icons/react';
 import type { GetStaticPaths } from 'astro';
+import { Image } from 'astro:assets';
 import { getEntry, render } from 'astro:content';
 
 import Listitem from '@/components/ui/listitem.astro';
@@ -9,6 +10,7 @@ import ShellLink from '@/components/ui/shell/link.astro';
 import { localeStaticPaths } from '@/i18n/routing';
 import Articles from '@/layouts/Articles.astro';
 import { i18nl } from '@/utils/link';
+import { projectImage } from '@/utils/project-image';
 import { getPublicProjects } from '@/utils/projects';
 import { MergeStaticPaths } from '@/utils/static-paths';
 
@@ -56,6 +58,11 @@ const sourcecode = _sourcecode
       link: `https://${_sourcecode.provider}.com/${sourcecode_slug}`,
     }
   : null;
+
+const imagePath = `/static/uploads/projects/${c.id}`;
+const banner = projectImage(c.id, 'banner');
+const fullpage = projectImage(c.id, 'fullpage');
+const imageSizes = '(max-width: 700px) calc(100vw - 32px), 665px';
 ---
 
 <Articles title={title} description={description}>
@@ -88,14 +95,46 @@ const sourcecode = _sourcecode
       </div>
     </ShellFooter>
     <div class="prose dark:prose-invert border-border mt-9 border-t pt-9">
-      <img src={`/static/uploads/projects/${c.id}/banner.png`} alt={title} />
+      {banner ? (
+        <Image
+          src={banner}
+          alt={title}
+          widths={[384, 768, 1440]}
+          sizes={imageSizes}
+          loading="eager"
+          fetchpriority="high"
+        />
+      ) : (
+        <img
+          src={`${imagePath}/banner.png`}
+          alt={title}
+          loading="eager"
+          fetchpriority="high"
+          decoding="async"
+        />
+      )}
       <p class="font-furifont">{description}</p>
       <div class="not-prose">
         <Listitem title="Roles" data={c.data.roles} />
         <Listitem title="Contributions" data={c.data.contributions} />
         <Listitem title="Technologies" data={c.data.technologies} />
       </div>
-      <img src={`/static/uploads/projects/${c.id}/fullpage.png`} alt={title} />
+      {fullpage ? (
+        <Image
+          src={fullpage}
+          alt={title}
+          widths={[384, 768, 1430]}
+          sizes={imageSizes}
+          loading="lazy"
+        />
+      ) : (
+        <img
+          src={`${imagePath}/fullpage.png`}
+          alt={title}
+          loading="lazy"
+          decoding="async"
+        />
+      )}
       <Content />
     </div>
     <div class="border-border mt-12 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-3 border-t pt-5">
