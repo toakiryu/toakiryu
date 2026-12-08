@@ -100,7 +100,7 @@
     "@iconify-json/thesvg-color": "^1.2.34",
     "@iconify-json/vscode-icons": "^1.2.104",
     "@inlang/cli": "^3.9.0",
-    "@inlang/paraglide-js": "^3.3.0",
+    "@inlang/paraglide-js": "^3.5.0",
     "@lhci/cli": "^0.16.1",
     "@tailwindcss/typography": "^0.5.20",
     "@tailwindcss/vite": "^4.3.5",
