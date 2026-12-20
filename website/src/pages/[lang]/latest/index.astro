@@ -15,11 +15,16 @@ const posts = await getPublicPosts();
 const tags = Array.from(
   new Set(posts.flatMap((post) => post.data.tags ?? [])),
 ).toSorted();
+
+const seo = {
+  title: '投稿一覧',
+  description: '投稿の一覧です。',
+};
 ---
 
-<Articles title="投稿一覧">
-  <ShellTitle>最新情報</ShellTitle>
-  <ShellDescription>あ～、投稿の一覧です。</ShellDescription>
+<Articles title={seo.title} description={seo.description}>
+  <ShellTitle>{seo.title}</ShellTitle>
+  <ShellDescription>{seo.description}</ShellDescription>
   <ShellFooter className="flex flex-wrap gap-5">
     <ul class="flex flex-wrap gap-2">
       {tags.map((tag) => (

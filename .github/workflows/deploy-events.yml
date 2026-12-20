@@ -107,7 +107,7 @@ jobs:
           PUBLIC_BUILD_SHA: ${{ github.sha }}
       - name: デプロイ内容を検証
         run: pnpm exec wrangler deploy --dry-run --env=""
-      - uses: actions/upload-artifact@v6
+      - uses: actions/upload-artifact@v7
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && needs.release.outputs.release_created == 'true' && needs.release.outputs.skip_deployment == 'false'
         with:
           name: production-build
@@ -115,7 +115,7 @@ jobs:
           if-no-files-found: error
 
   production:
-    needs: [release, deploy]
+    needs: [ release, deploy ]
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && needs.release.outputs.release_created == 'true' && needs.release.outputs.skip_deployment == 'false'
     runs-on: ubuntu-latest
     timeout-minutes: 20
@@ -131,7 +131,7 @@ jobs:
           cache: true
       - name: 依存関係をインストール
         run: pnpm install --frozen-lockfile
-      - uses: actions/download-artifact@v7
+      - uses: actions/download-artifact@v8
         with:
           name: production-build
           path: website/dist

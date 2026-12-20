@@ -2,8 +2,8 @@ name: PRプレビュー
 
 on:
   pull_request_target:
-    branches: [main]
-    types: [opened, reopened, synchronize]
+    branches: [ main ]
+    types: [ opened, reopened, synchronize ]
 
 permissions:
   contents: read
@@ -59,7 +59,7 @@ jobs:
       - name: Workerをバンドル
         working-directory: website
         run: pnpm exec wrangler deploy --dry-run --env="" --outdir ../preview-worker
-      - uses: actions/upload-artifact@v6
+      - uses: actions/upload-artifact@v7
         with:
           name: preview-build
           path: |
@@ -84,7 +84,7 @@ jobs:
         with:
           cache: false
       - run: pnpm install --frozen-lockfile
-      - uses: actions/download-artifact@v7
+      - uses: actions/download-artifact@v8
         with:
           name: preview-build
           path: build-output
