@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.4.0](https://github.com/toakiryu/toakiryu/compare/v0.3.0...v0.4.0) (2026-12-20)
+
+
+### 新機能
+
+* post PR preview URLs and refresh website content ([d335245](https://github.com/toakiryu/toakiryu/commit/d335245da0529af5615f4f5078c68e7993b8c071))
+
 ## [0.3.0](https://github.com/toakiryu/toakiryu/compare/v0.2.0...v0.3.0) (2026-12-06)
 
 
